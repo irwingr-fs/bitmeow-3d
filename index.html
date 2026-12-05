@@ -2373,6 +2373,12 @@
                     preco,
                     descricao,
                     cores,
+                    imagens,
+                    status,
+                    destaque
+                });
+            }
+
             if (customLogoFound) {
                 currentLogoRawUrl = customLogoFound;
                 diagState.logoSource = 'Logo personalizada ativa';
@@ -2582,7 +2588,6 @@
                 const safeNome = escapeHTML(item.nome);
                 const safeCat = escapeHTML(item.categoria);
                 const safeDesc = escapeHTML(item.descricao);
-                const safeDestaque = escapeHTML(item.destaque);
                 const formattedPrice = formatBRL(item.preco);
 
                 const activeToken = selectedColors[item.internalKey] || item.cores[0];
@@ -2681,7 +2686,7 @@
                                 ${mediaHtml}
                                 <div class="badge-top-left">
                                     <span class="badge-category">${safeCat}</span>
-                                    ${safeDestaque ? `<span class="badge-highlight">★ ${safeDestaque}</span>` : ''}
+                                    ${isFeatured ? `<span class="badge-highlight" aria-label="Item em destaque">★</span>` : ''}
                                 </div>
                                 <span class="badge-status ${statusClass}">${escapeHTML(item.status)}</span>
                             </div>
