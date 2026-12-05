@@ -1,0 +1,2050 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bitmeow Impressão 3D | Peças Personalizadas e Sob Encomenda</title>
+    <meta name="description" content="Impressão 3D de alta precisão em PLA e PETG. Suportes, organizadores, chaveiros, acessórios e projetos STL sob encomenda. Peça direto pelo WhatsApp.">
+    
+    <!-- Política de Segurança de Conteúdo (CSP) Restritiva -->
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data: https://lh3.googleusercontent.com https://*.googleusercontent.com https://drive.google.com https://images.unsplash.com; connect-src 'self' https://docs.google.com https://*.googleusercontent.com; base-uri 'self'; form-action 'self' https://wa.me;">
+
+    <!-- Meta Tags Open Graph (Instagram Bio, DM e WhatsApp) -->
+    <meta property="og:locale" content="pt_BR">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="Bitmeow Impressão 3D">
+    <meta property="og:title" content="Bitmeow Impressão 3D — Catálogo Oficial">
+    <meta property="og:description" content="Suas ideias materializadas, camada por camada. Escolha a cor do filamento ou envie seu arquivo STL pelo WhatsApp.">
+    <meta property="og:image" content="https://lh3.googleusercontent.com/d/1BitmeowPreviewFallback">
+    <meta property="og:image:width" content="1200">
+    <meta property="og:image:height" content="630">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Bitmeow Impressão 3D — Catálogo Oficial">
+    <meta name="twitter:description" content="Peças exclusivas em impressão 3D e orçamentos sob encomenda.">
+    <meta name="twitter:image" content="https://lh3.googleusercontent.com/d/1BitmeowPreviewFallback">
+
+    <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+
+    <style>
+        /* =====================================================================
+           DESIGN TOKENS & RESET (100% Auto-contido, compatível com CSP estrita)
+        ===================================================================== */
+        :root {
+            --bg-main: #0B0F19;
+            --bg-card: #131B2E;
+            --bg-card-hover: #18223A;
+            --border-color: #1E293B;
+            --cyan: #06B6D4;
+            --cyan-hover: #22D3EE;
+            --amber: #F59E0B;
+            --amber-hover: #FBBF24;
+            --emerald: #10B981;
+            --red: #EF4444;
+            --text-main: #F8FAFC;
+            --text-muted: #94A3B8;
+            --text-dim: #64748B;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-display: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            font-family: var(--font-sans);
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            background-color: var(--bg-main);
+            color: var(--text-main);
+            overflow-x: hidden;
+            line-height: 1.5;
+        }
+
+        a { color: inherit; text-decoration: none; }
+        button, input, select, textarea { font-family: inherit; }
+        button { cursor: pointer; border: none; background: none; }
+
+        /* Scrollbar personalizada */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: var(--bg-main); }
+        ::-webkit-scrollbar-thumb { background: var(--border-color); border-radius: 9999px; }
+        ::-webkit-scrollbar-thumb:hover { background: var(--cyan); }
+
+        .container {
+            width: 100%;
+            max-width: 1240px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .container { padding: 0 1.5rem; }
+        }
+
+        /* =====================================================================
+           HEADER FIXO
+        ===================================================================== */
+        .site-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            z-index: 40;
+            background: rgba(11, 15, 25, 0.9);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .header-inner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 4.25rem;
+            gap: 0.75rem;
+        }
+
+        @media (min-width: 640px) {
+            .header-inner { height: 5rem; }
+        }
+
+        .brand-link {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .brand-logo-box {
+            width: 2.5rem;
+            height: 2.5rem;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, rgba(6, 182, 212, 0.2), rgba(245, 158, 11, 0.2));
+            border: 1px solid rgba(6, 182, 212, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: border-color 0.2s, transform 0.2s;
+            flex-shrink: 0;
+        }
+
+        .brand-link:hover .brand-logo-box {
+            border-color: var(--cyan);
+            transform: scale(1.03);
+        }
+
+        .brand-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.05rem;
+            letter-spacing: -0.02em;
+            line-height: 1.1;
+            color: #fff;
+        }
+
+        @media (min-width: 640px) {
+            .brand-title { font-size: 1.25rem; }
+        }
+
+        .brand-title span { color: var(--cyan); }
+
+        .brand-subtitle {
+            display: block;
+            font-size: 0.625rem;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .desktop-nav {
+            display: none;
+            align-items: center;
+            gap: 2rem;
+        }
+
+        @media (min-width: 768px) {
+            .desktop-nav { display: flex; }
+        }
+
+        .desktop-nav a {
+            font-size: 0.875rem;
+            font-weight: 500;
+            color: #CBD5E1;
+            transition: color 0.2s;
+        }
+
+        .desktop-nav a:hover { color: var(--cyan); }
+
+        .header-actions {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .btn-icon-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.55rem 0.75rem;
+            border-radius: 0.75rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: #CBD5E1;
+            font-size: 0.75rem;
+            font-weight: 600;
+            transition: all 0.2s;
+        }
+
+        .btn-icon-pill:hover {
+            border-color: rgba(6, 182, 212, 0.5);
+            color: #fff;
+        }
+
+        .hide-mobile { display: none; }
+        @media (min-width: 1024px) { .hide-mobile { display: inline; } }
+
+        .mobile-menu-btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            padding: 0.55rem;
+            border-radius: 0.75rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: #CBD5E1;
+        }
+
+        @media (min-width: 768px) { .mobile-menu-btn { display: none; } }
+
+        .mobile-drawer {
+            display: none;
+            background: var(--bg-card);
+            border-bottom: 1px solid var(--border-color);
+            padding: 0.75rem 1rem 1.25rem;
+        }
+
+        .mobile-drawer.open { display: block; }
+
+        .mobile-drawer a {
+            display: block;
+            padding: 0.75rem 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: #E2E8F0;
+        }
+
+        .mobile-drawer a:hover {
+            background: var(--bg-main);
+            color: var(--cyan);
+        }
+
+        /* =====================================================================
+           HERO SECTION (Compacta para tráfego do Instagram Bio)
+        ===================================================================== */
+        .hero {
+            position: relative;
+            padding: 6rem 0 2.75rem;
+            background-size: 38px 38px;
+            background-image:
+                linear-gradient(to right, rgba(30, 41, 59, 0.35) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(30, 41, 59, 0.35) 1px, transparent 1px);
+            overflow: hidden;
+        }
+
+        @media (min-width: 640px) {
+            .hero { padding: 7.5rem 0 4rem; }
+        }
+
+        .hero-glow-cyan {
+            position: absolute;
+            top: 3rem;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 460px;
+            height: 220px;
+            background: rgba(6, 182, 212, 0.14);
+            filter: blur(110px);
+            border-radius: 9999px;
+            pointer-events: none;
+        }
+
+        .hero-glow-amber {
+            position: absolute;
+            bottom: 0;
+            right: 5%;
+            width: 260px;
+            height: 180px;
+            background: rgba(245, 158, 11, 0.1);
+            filter: blur(95px);
+            border-radius: 9999px;
+            pointer-events: none;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 46rem;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        .hero-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.4rem 0.9rem;
+            border-radius: 9999px;
+            background: var(--bg-card);
+            border: 1px solid rgba(6, 182, 212, 0.35);
+            color: var(--cyan);
+            font-size: 0.75rem;
+            font-weight: 600;
+            margin-bottom: 1.15rem;
+        }
+
+        .pulse-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--cyan);
+            box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7);
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0.7); }
+            70% { box-shadow: 0 0 0 8px rgba(6, 182, 212, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(6, 182, 212, 0); }
+        }
+
+        .hero-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.9rem;
+            line-height: 1.14;
+            letter-spacing: -0.025em;
+            color: #fff;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .hero-title { font-size: 3.1rem; }
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--cyan), #67E8F9, var(--amber));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero-desc {
+            font-size: 0.925rem;
+            color: var(--text-muted);
+            max-width: 36rem;
+            margin: 0 auto 1.65rem;
+        }
+
+        @media (min-width: 640px) {
+            .hero-desc { font-size: 1.08rem; }
+        }
+
+        .hero-cta-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            justify-content: center;
+        }
+
+        @media (min-width: 640px) {
+            .hero-cta-group { flex-direction: row; }
+        }
+
+        .btn-primary-amber {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.9rem 1.65rem;
+            border-radius: 0.85rem;
+            background: linear-gradient(135deg, var(--amber), #D97706);
+            color: #0B0F19;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.925rem;
+            box-shadow: 0 10px 25px -5px rgba(245, 158, 11, 0.3);
+            transition: transform 0.15s, filter 0.2s;
+        }
+
+        .btn-primary-amber:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .btn-secondary-dark {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.55rem;
+            padding: 0.9rem 1.65rem;
+            border-radius: 0.85rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.925rem;
+            transition: border-color 0.2s, background 0.2s;
+        }
+
+        .btn-secondary-dark:hover {
+            border-color: rgba(6, 182, 212, 0.55);
+            background: var(--bg-card-hover);
+        }
+
+        /* =====================================================================
+           CATÁLOGO DINÂMICO
+        ===================================================================== */
+        .catalog-section {
+            padding: 2.75rem 0 4.5rem;
+            border-top: 1px solid rgba(30, 41, 59, 0.7);
+        }
+
+        .catalog-header {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .catalog-header {
+                flex-direction: row;
+                align-items: flex-end;
+                justify-content: space-between;
+            }
+        }
+
+        .section-kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            color: var(--cyan);
+            margin-bottom: 0.35rem;
+        }
+
+        .sync-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            padding: 0.15rem 0.5rem;
+            border-radius: 0.4rem;
+            background: rgba(16, 185, 129, 0.14);
+            border: 1px solid rgba(16, 185, 129, 0.32);
+            color: #34D399;
+            font-size: 0.65rem;
+            text-transform: none;
+            letter-spacing: 0;
+        }
+
+        .section-title {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.65rem;
+            color: #fff;
+            line-height: 1.2;
+        }
+
+        @media (min-width: 640px) {
+            .section-title { font-size: 2.25rem; }
+        }
+
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .search-wrapper { width: 21rem; }
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.95rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-muted);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.78rem 1rem 0.78rem 2.7rem;
+            border-radius: 0.85rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            font-size: 0.875rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .search-input::placeholder { color: var(--text-dim); }
+        .search-input:focus { border-color: var(--cyan); }
+
+        /* Pílulas de Categoria */
+        .category-bar {
+            display: flex;
+            align-items: center;
+            gap: 0.55rem;
+            overflow-x: auto;
+            padding-bottom: 0.75rem;
+            margin-bottom: 1.5rem;
+            scrollbar-width: none;
+        }
+
+        .category-bar::-webkit-scrollbar { display: none; }
+
+        .cat-pill {
+            flex-shrink: 0;
+            padding: 0.55rem 1rem;
+            border-radius: 0.75rem;
+            font-size: 0.8rem;
+            font-weight: 600;
+            background: var(--bg-card);
+            color: #CBD5E1;
+            border: 1px solid var(--border-color);
+            transition: all 0.2s;
+        }
+
+        .cat-pill:hover {
+            border-color: rgba(6, 182, 212, 0.5);
+            color: #fff;
+        }
+
+        .cat-pill.active {
+            background: var(--cyan);
+            color: #0B0F19;
+            border-color: var(--cyan);
+            font-weight: 700;
+            box-shadow: 0 4px 14px rgba(6, 182, 212, 0.28);
+        }
+
+        /* Grade de Produtos */
+        .products-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.35rem;
+        }
+
+        @media (min-width: 640px) {
+            .products-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid { grid-template-columns: repeat(3, 1fr); gap: 1.75rem; }
+        }
+
+        /* Card de Produto */
+        .product-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 1.15rem;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            transition: border-color 0.25s, transform 0.25s, box-shadow 0.25s;
+        }
+
+        .product-card:not(.sold-out):hover {
+            border-color: rgba(6, 182, 212, 0.45);
+            transform: translateY(-2px);
+            box-shadow: 0 16px 32px -12px rgba(0, 0, 0, 0.6);
+        }
+
+        .card-media {
+            position: relative;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            background: #090D16;
+            border-bottom: 1px solid var(--border-color);
+            overflow: hidden;
+        }
+
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.45s ease;
+        }
+
+        .product-card:not(.sold-out):hover .card-media img {
+            transform: scale(1.04);
+        }
+
+        .product-card.sold-out .card-media img {
+            filter: grayscale(100%);
+            opacity: 0.55;
+        }
+
+        .card-fallback-svg {
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            background: radial-gradient(circle at center, #131B2E 0%, #090D16 100%);
+            color: var(--cyan);
+            padding: 1.5rem;
+            text-align: center;
+        }
+
+        .badge-top-left {
+            position: absolute;
+            top: 0.75rem;
+            left: 0.75rem;
+            display: flex;
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 0.35rem;
+            z-index: 2;
+        }
+
+        .badge-category {
+            padding: 0.28rem 0.65rem;
+            border-radius: 0.55rem;
+            background: rgba(11, 15, 25, 0.85);
+            backdrop-filter: blur(8px);
+            border: 1px solid var(--border-color);
+            color: #E2E8F0;
+            font-size: 0.7rem;
+            font-weight: 600;
+        }
+
+        .badge-highlight {
+            padding: 0.25rem 0.6rem;
+            border-radius: 0.55rem;
+            background: linear-gradient(135deg, var(--amber), #D97706);
+            color: #0B0F19;
+            font-size: 0.68rem;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            box-shadow: 0 4px 12px rgba(245, 158, 11, 0.35);
+        }
+
+        .badge-status {
+            position: absolute;
+            top: 0.75rem;
+            right: 0.75rem;
+            z-index: 2;
+            padding: 0.28rem 0.65rem;
+            border-radius: 0.55rem;
+            backdrop-filter: blur(8px);
+            font-size: 0.7rem;
+            font-weight: 700;
+            border: 1px solid transparent;
+        }
+
+        .status-available {
+            background: rgba(16, 185, 129, 0.18);
+            border-color: rgba(16, 185, 129, 0.4);
+            color: #34D399;
+        }
+
+        .status-custom {
+            background: rgba(245, 158, 11, 0.18);
+            border-color: rgba(245, 158, 11, 0.4);
+            color: #FBBF24;
+        }
+
+        .status-soldout {
+            background: rgba(239, 68, 68, 0.18);
+            border-color: rgba(239, 68, 68, 0.4);
+            color: #F87171;
+        }
+
+        .card-body {
+            padding: 1.25rem;
+        }
+
+        .card-meta-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.5rem;
+            margin-bottom: 0.35rem;
+        }
+
+        .card-id {
+            font-size: 0.7rem;
+            font-family: monospace;
+            color: var(--text-dim);
+        }
+
+        .card-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.12rem;
+            color: #fff;
+            margin-bottom: 0.45rem;
+            line-height: 1.3;
+        }
+
+        .product-card:not(.sold-out):hover .card-title {
+            color: var(--cyan);
+        }
+
+        .card-desc {
+            font-size: 0.84rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+            margin-bottom: 1.15rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        /* Seletor de Cores de Filamento */
+        .color-selector-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.75rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .color-selector-label { color: var(--text-muted); }
+        .color-selector-value { color: #F8FAFC; font-weight: 600; }
+
+        .color-dots-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.55rem;
+        }
+
+        .color-dot {
+            width: 1.6rem;
+            height: 1.6rem;
+            border-radius: 50%;
+            position: relative;
+            transition: transform 0.15s, box-shadow 0.15s;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+        }
+
+        .color-dot:hover {
+            transform: scale(1.12);
+        }
+
+        .color-dot.selected {
+            transform: scale(1.14);
+            box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--cyan);
+        }
+
+        /* Rodapé do Card */
+        .card-footer {
+            padding: 1rem 1.25rem 1.25rem;
+            border-top: 1px solid rgba(30, 41, 59, 0.75);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 0.75rem;
+        }
+
+        .price-label {
+            display: block;
+            font-size: 0.65rem;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--text-dim);
+            font-weight: 600;
+        }
+
+        .price-value {
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 1.25rem;
+            color: #fff;
+        }
+
+        .btn-whatsapp-card {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            padding: 0.7rem 1rem;
+            border-radius: 0.75rem;
+            background: linear-gradient(135deg, var(--amber), #D97706);
+            color: #0B0F19;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 0.8rem;
+            box-shadow: 0 6px 16px rgba(245, 158, 11, 0.22);
+            transition: filter 0.2s, transform 0.15s;
+            flex-shrink: 0;
+        }
+
+        .btn-whatsapp-card:hover {
+            filter: brightness(1.08);
+            transform: translateY(-1px);
+        }
+
+        .btn-disabled-card {
+            padding: 0.7rem 1rem;
+            border-radius: 0.75rem;
+            background: #1E293B;
+            color: var(--text-dim);
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 0.8rem;
+            cursor: not-allowed;
+        }
+
+        /* Estados de Carregamento, Vazio e Fallback */
+        .state-box {
+            text-align: center;
+            padding: 3.5rem 1.5rem;
+            background: rgba(19, 27, 46, 0.55);
+            border: 1px solid var(--border-color);
+            border-radius: 1.25rem;
+        }
+
+        .spinner {
+            width: 2.5rem;
+            height: 2.5rem;
+            border: 3px solid rgba(6, 182, 212, 0.2);
+            border-top-color: var(--cyan);
+            border-radius: 50%;
+            margin: 0 auto 1rem;
+            animation: spin 0.85s linear infinite;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .fallback-banner {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            padding: 1rem 1.25rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0.9rem;
+            background: rgba(245, 158, 11, 0.1);
+            border: 1px solid rgba(245, 158, 11, 0.35);
+            color: #FDE68A;
+            font-size: 0.82rem;
+        }
+
+        @media (min-width: 640px) {
+            .fallback-banner {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        /* =====================================================================
+           SEÇÃO ENCOMENDA PERSONALIZADA (STL)
+        ===================================================================== */
+        .custom-section {
+            padding: 4rem 0;
+            background: rgba(19, 27, 46, 0.42);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .section-center-head {
+            text-align: center;
+            max-width: 38rem;
+            margin: 0 auto 2.5rem;
+        }
+
+        .steps-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1.25rem;
+            margin-bottom: 2.5rem;
+        }
+
+        @media (min-width: 768px) {
+            .steps-grid { grid-template-columns: repeat(3, 1fr); }
+        }
+
+        .step-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 1.15rem;
+            padding: 1.5rem;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .step-watermark {
+            position: absolute;
+            right: 0.75rem;
+            top: -0.35rem;
+            font-family: var(--font-display);
+            font-weight: 800;
+            font-size: 3.5rem;
+            color: rgba(255, 255, 255, 0.03);
+            user-select: none;
+        }
+
+        .step-icon {
+            width: 2.65rem;
+            height: 2.65rem;
+            border-radius: 0.75rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1rem;
+        }
+
+        .step-title {
+            font-family: var(--font-display);
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: #fff;
+            margin-bottom: 0.45rem;
+        }
+
+        .step-text {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.55;
+        }
+
+        /* Formulário STL */
+        .stl-form-card {
+            max-width: 46rem;
+            margin: 0 auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 1.35rem;
+            padding: 1.5rem;
+            box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.55);
+        }
+
+        @media (min-width: 640px) {
+            .stl-form-card { padding: 2.25rem; }
+        }
+
+        .form-group { margin-bottom: 1rem; }
+
+        .form-row-2 {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        @media (min-width: 640px) {
+            .form-row-2 { grid-template-columns: 1fr 1fr; }
+        }
+
+        .form-label {
+            display: block;
+            font-size: 0.78rem;
+            font-weight: 600;
+            color: #CBD5E1;
+            margin-bottom: 0.4rem;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 0.8rem 0.95rem;
+            border-radius: 0.8rem;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: #fff;
+            font-size: 0.875rem;
+            outline: none;
+            transition: border-color 0.2s;
+        }
+
+        .form-control:focus { border-color: var(--cyan); }
+
+        /* =====================================================================
+           FOOTER & BOTÃO FLUTUANTE WHATSAPP
+        ===================================================================== */
+        .site-footer {
+            background: var(--bg-main);
+            border-top: 1px solid var(--border-color);
+            padding: 2.75rem 0 5.5rem;
+        }
+
+        @media (min-width: 640px) {
+            .site-footer { padding-bottom: 3rem; }
+        }
+
+        .footer-top {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            padding-bottom: 1.75rem;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        @media (min-width: 768px) {
+            .footer-top {
+                flex-direction: row;
+                align-items: center;
+                justify-content: space-between;
+            }
+        }
+
+        .footer-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.6rem;
+        }
+
+        .footer-bottom {
+            padding-top: 1.25rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            font-size: 0.75rem;
+            color: var(--text-dim);
+        }
+
+        @media (min-width: 640px) {
+            .footer-bottom {
+                flex-direction: row;
+                justify-content: space-between;
+            }
+        }
+
+        .floating-wa {
+            position: fixed;
+            bottom: 1.25rem;
+            right: 1.25rem;
+            z-index: 45;
+            width: 3.5rem;
+            height: 3.5rem;
+            border-radius: 50%;
+            background: var(--emerald);
+            color: #0B0F19;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(16, 185, 129, 0.35);
+            transition: transform 0.2s;
+        }
+
+        .floating-wa:hover { transform: scale(1.08); }
+
+        /* =====================================================================
+           MODAL DE DIAGNÓSTICO CSV & TOAST
+        ===================================================================== */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 50;
+            background: rgba(0, 0, 0, 0.8);
+            backdrop-filter: blur(4px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 1rem;
+        }
+
+        .modal-backdrop.open { display: flex; }
+
+        .modal-box {
+            width: 100%;
+            max-width: 36rem;
+            max-height: 90vh;
+            overflow-y: auto;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: 1.35rem;
+            box-shadow: 0 25px 50px rgba(0, 0, 0, 0.75);
+        }
+
+        .modal-head {
+            padding: 1.15rem 1.5rem;
+            background: var(--bg-main);
+            border-bottom: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-body { padding: 1.5rem; }
+
+        .diag-card {
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            border-radius: 0.9rem;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            font-size: 0.82rem;
+        }
+
+        .diag-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 1rem;
+            padding: 0.45rem 0;
+            border-bottom: 1px solid rgba(30, 41, 59, 0.6);
+        }
+
+        .diag-row:last-child { border-bottom: none; }
+
+        .toast {
+            position: fixed;
+            top: 5.25rem;
+            right: 1rem;
+            z-index: 60;
+            background: var(--bg-card);
+            border: 1px solid rgba(6, 182, 212, 0.55);
+            color: #fff;
+            padding: 0.8rem 1.1rem;
+            border-radius: 0.85rem;
+            font-size: 0.82rem;
+            font-weight: 500;
+            box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+            transform: translateX(150%);
+            transition: transform 0.3s ease;
+            max-width: 22rem;
+        }
+
+        .toast.show { transform: translateX(0); }
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- Notificação Toast -->
+    <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+    <!-- =====================================================================
+         1. HEADER FIXO
+    ====================================================================== -->
+    <header class="site-header">
+        <div class="container header-inner">
+            <!-- Logotipo Geométrico SVG (Gato + Cubo 3D Isométrico) -->
+            <a href="#" class="brand-link" aria-label="Bitmeow Impressão 3D - Início">
+                <div class="brand-logo-box">
+                    <svg width="24" height="24" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M7 11L9 4L14 8.5" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M25 11L23 4L18 8.5" stroke="#F59E0B" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M16 7L26 12.5V23.5L16 29L6 23.5V12.5L16 7Z" stroke="#06B6D4" stroke-width="2.2" stroke-linejoin="round"/>
+                        <path d="M16 18L26 12.5M16 18V29M16 18L6 12.5" stroke="#06B6D4" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                        <circle cx="12" cy="17.5" r="1.2" fill="#F59E0B"/>
+                        <circle cx="20" cy="17.5" r="1.2" fill="#F59E0B"/>
+                    </svg>
+                </div>
+                <div>
+                    <div class="brand-title">Bitmeow <span>Impressão 3D</span></div>
+                    <span class="brand-subtitle">Maker Lab • Sob Encomenda</span>
+                </div>
+            </a>
+
+            <!-- Navegação Desktop -->
+            <nav class="desktop-nav">
+                <a href="#catalogo">Catálogo</a>
+                <a href="#encomendas">Orçar Arquivo STL</a>
+                <a href="#como-funciona">Como Funciona</a>
+            </nav>
+
+            <!-- Ações Header -->
+            <div class="header-actions">
+                <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn-icon-pill" aria-label="Instagram Bitmeow">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#F472B6" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/></svg>
+                    <span class="hide-mobile">@bitmeow3d</span>
+                </a>
+
+                <button type="button" onclick="forceRefreshCatalog()" class="btn-icon-pill" title="Atualizar itens da planilha agora">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 0 0-9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5"/><path d="M3 12a9 9 0 0 0 9 9 9.75 9.75 0 0 0 6.74-2.74L21 16"/><path d="M16 16h5v5"/></svg>
+                    <span class="hide-mobile">Atualizar</span>
+                </button>
+
+                <button type="button" onclick="toggleMobileMenu()" class="mobile-menu-btn" aria-label="Menu">
+                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Gaveta Mobile -->
+        <div id="mobile-drawer" class="mobile-drawer">
+            <a href="#catalogo" onclick="toggleMobileMenu()">Ver Catálogo</a>
+            <a href="#encomendas" onclick="toggleMobileMenu()">Orçar Arquivo STL</a>
+            <a href="#como-funciona" onclick="toggleMobileMenu()">Como Funciona</a>
+        </div>
+    </header>
+
+    <!-- =====================================================================
+         2. HERO SECTION (Compacta para link da bio do Instagram)
+    ====================================================================== -->
+    <section class="hero">
+        <div class="hero-glow-cyan"></div>
+        <div class="hero-glow-amber"></div>
+        <div class="container hero-content">
+            <div class="hero-pill">
+                <span class="pulse-dot"></span>
+                <span>PLA & PETG de Alta Precisão • Pedido Direto no WhatsApp</span>
+            </div>
+
+            <h1 class="hero-title">
+                Suas ideias materializadas, <span class="gradient-text">camada por camada</span>
+            </h1>
+
+            <p class="hero-desc">
+                Escolha uma peça pronta do nosso catálogo selecionando a cor do filamento ou envie seu link STL para orçamento rápido.
+            </p>
+
+            <div class="hero-cta-group">
+                <a href="#catalogo" class="btn-primary-amber">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    <span>Ver Catálogo</span>
+                </a>
+                <a href="#encomendas" class="btn-secondary-dark">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/></svg>
+                    <span>Orçar Arquivo STL</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         3. CATÁLOGO DINÂMICO (Google Sheets CSV)
+    ====================================================================== -->
+    <section id="catalogo" class="catalog-section">
+        <div class="container">
+            <div class="catalog-header">
+                <div>
+                    <div class="section-kicker">
+                        <span>Vitrine Online</span>
+                        <span id="sync-status-pill" class="sync-pill hidden">● Planilha Conectada</span>
+                    </div>
+                    <h2 class="section-title">Catálogo de Peças 3D</h2>
+                </div>
+
+                <!-- Busca em Tempo Real -->
+                <div class="search-wrapper">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+                    <input type="text" id="search-input" class="search-input" placeholder="Buscar peça, código ou categoria..." oninput="handleSearch(this.value)">
+                </div>
+            </div>
+
+            <!-- Aviso Amigável de Fallback / Planilha Vazia -->
+            <div id="fallback-alert" class="fallback-banner hidden">
+                <div>
+                    <strong id="fallback-title">Aviso do Catálogo:</strong>
+                    <span id="fallback-text">Não foi possível carregar novos itens da planilha no momento.</span>
+                </div>
+                <button type="button" onclick="forceRefreshCatalog()" class="btn-icon-pill" style="background:#F59E0B;color:#0B0F19;border-color:#F59E0B;flex-shrink:0;">
+                    Recarregar Planilha
+                </button>
+            </div>
+
+            <!-- Pílulas de Categoria Dinâmicas -->
+            <div id="category-bar" class="category-bar"></div>
+
+            <!-- Estado de Carregamento -->
+            <div id="loading-box" class="state-box">
+                <div class="spinner"></div>
+                <p style="font-size:0.9rem;color:#CBD5E1;font-weight:600;">Sincronizando catálogo com Google Sheets...</p>
+            </div>
+
+            <!-- Grade de Cards -->
+            <div id="products-grid" class="products-grid"></div>
+
+            <!-- Estado Vazio (Filtro sem resultados) -->
+            <div id="empty-box" class="state-box hidden">
+                <h3 style="font-family:var(--font-display);font-size:1.15rem;margin-bottom:0.35rem;">Nenhuma peça encontrada</h3>
+                <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.25rem;">Tente outro termo na busca ou limpe o filtro de categoria.</p>
+                <button type="button" onclick="resetFilters()" class="cat-pill active">Mostrar Todos os Itens</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         4. IMPRESSÃO SOB ENCOMENDA (SEU ARQUIVO STL)
+    ====================================================================== -->
+    <section id="encomendas" class="custom-section">
+        <div id="como-funciona" class="container">
+            <div class="section-center-head">
+                <span class="section-kicker" style="color:var(--amber);">Projeto Sob Medida</span>
+                <h2 class="section-title" style="margin-bottom:0.5rem;">Impressão Sob Encomenda (Seu Arquivo STL)</h2>
+                <p style="font-size:0.92rem;color:var(--text-muted);">Encontrou um modelo pronto na internet? Siga os 3 passos e envie direto para o nosso WhatsApp.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="step-card">
+                    <span class="step-watermark">01</span>
+                    <div class="step-icon" style="background:rgba(6,182,212,0.15);color:var(--cyan);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+                    </div>
+                    <h3 class="step-title">1. Escolha o modelo 3D</h3>
+                    <p class="step-text">Pesquise gratuitamente no <strong>Thingiverse</strong>, <strong>MakerWorld</strong> ou <strong>Printables</strong> e copie o link da página da peça desejada.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-watermark">02</span>
+                    <div class="step-icon" style="background:rgba(245,158,11,0.15);color:var(--amber);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="13.5" cy="6.5" r=".5" fill="currentColor"/><circle cx="17.5" cy="10.5" r=".5" fill="currentColor"/><circle cx="8.5" cy="7.5" r=".5" fill="currentColor"/><circle cx="6.5" cy="12.5" r=".5" fill="currentColor"/><path d="M12 2C6.5 2 2 6.5 2 12s4.5 10 10 10c.926 0 1.648-.746 1.648-1.688 0-.437-.18-.835-.437-1.125-.29-.289-.438-.652-.438-1.125a1.64 1.64 0 0 1 1.668-1.668h1.996c3.051 0 5.555-2.503 5.555-5.554C21.965 6.012 17.461 2 12 2z"/></svg>
+                    </div>
+                    <h3 class="step-title">2. Defina material e cor</h3>
+                    <p class="step-text">Selecione <strong>PLA</strong> (visual detalhado e decoração) ou <strong>PETG</strong> (resistência mecânica e térmica) e informe a cor do filamento.</p>
+                </div>
+
+                <div class="step-card">
+                    <span class="step-watermark">03</span>
+                    <div class="step-icon" style="background:rgba(16,185,129,0.15);color:var(--emerald);">
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m22 2-7 20-4-9-9-4Z"/><path d="M22 2 11 13"/></svg>
+                    </div>
+                    <h3 class="step-title">3. Receba seu orçamento</h3>
+                    <p class="step-text">Preencha os campos abaixo para abrir nosso WhatsApp com o resumo pronto. Calculamos peso, prazo e valor rapidamente.</p>
+                </div>
+            </div>
+
+            <!-- Formulário STL -->
+            <div class="stl-form-card">
+                <form onsubmit="submitStlOrder(event)">
+                    <div class="form-group">
+                        <label for="stl-link" class="form-label">Link do Modelo (Thingiverse, MakerWorld, Printables) ou Descrição *</label>
+                        <input type="text" id="stl-link" class="form-control" required placeholder="https://www.printables.com/model/...">
+                    </div>
+
+                    <div class="form-row-2">
+                        <div>
+                            <label for="stl-material" class="form-label">Material *</label>
+                            <select id="stl-material" class="form-control">
+                                <option value="PLA (Acabamento Fino e Decoração)">PLA (Acabamento Fino e Decoração)</option>
+                                <option value="PETG (Alta Resistência Mecânica/Térmica)">PETG (Alta Resistência Mecânica/Térmica)</option>
+                                <option value="A definir (Preciso de recomendação)">A definir (Preciso de recomendação)</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label for="stl-color" class="form-label">Cor Desejada *</label>
+                            <input type="text" id="stl-color" class="form-control" required placeholder="Ex: Preto, Branco, Ciano, Laranja...">
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="stl-notes" class="form-label">Observações (Quantidade, medidas ou detalhes)</label>
+                        <textarea id="stl-notes" class="form-control" rows="2" placeholder="Ex: 2 unidades, altura aproximada de 12cm..."></textarea>
+                    </div>
+
+                    <button type="submit" class="btn-primary-amber" style="width:100%;">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                        <span>Enviar Orçamento STL no WhatsApp</span>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- =====================================================================
+         5. FOOTER & DIAGNÓSTICO CSV
+    ====================================================================== -->
+    <footer class="site-footer">
+        <div class="container">
+            <div class="footer-top">
+                <div>
+                    <div class="brand-title">Bitmeow <span>Impressão 3D</span></div>
+                    <p style="font-size:0.82rem;color:var(--text-muted);margin-top:0.3rem;">Impressão 3D personalizada em PLA e PETG • Atendimento direto via WhatsApp.</p>
+                </div>
+
+                <div class="footer-actions">
+                    <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="btn-icon-pill">
+                        <span>Instagram</span>
+                    </a>
+                    <button type="button" onclick="openGeneralWhatsApp()" class="btn-icon-pill">
+                        <span>WhatsApp</span>
+                    </button>
+                    <button type="button" onclick="forceRefreshCatalog()" class="btn-icon-pill">
+                        <span>Atualizar Planilha</span>
+                    </button>
+                    <button type="button" onclick="openDiagModal()" class="btn-icon-pill" title="Ver status da conexão CSV">
+                        <span>Status CSV</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; <span id="footer-year"></span> Bitmeow Impressão 3D. Todos os direitos reservados.</p>
+                <p>Catálogo sincronizado com Google Sheets.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Botão Flutuante WhatsApp -->
+    <button type="button" onclick="openGeneralWhatsApp()" class="floating-wa" aria-label="Falar com Bitmeow Impressão 3D no WhatsApp">
+        <svg width="28" height="28" viewBox="0 0 24 24" fill="currentColor"><path d="M12.031 6.172c-3.181 0-5.767 2.586-5.768 5.766-.001 1.298.38 2.27 1.019 3.287l-.582 2.128 2.182-.573c.978.58 1.911.928 3.145.929 3.178 0 5.767-2.587 5.768-5.766.001-3.187-2.575-5.77-5.764-5.771zm3.392 8.244c-.144.405-.837.774-1.17.824-.299.045-.677.063-1.092-.069-.252-.08-.575-.187-.988-.365-1.739-.751-2.874-2.502-2.961-2.617-.087-.116-.708-.94-.708-1.793s.448-1.273.607-1.446c.159-.173.346-.217.462-.217l.332.006c.106.005.249-.04.39.298.144.347.491 1.2.534 1.287.043.087.072.188.014.304-.058.116-.087.188-.173.289l-.26.304c-.087.086-.177.18-.076.354.101.174.449.741.964 1.201.662.591 1.221.774 1.394.86s.274.072.376-.043c.101-.116.433-.506.549-.68.116-.173.231-.145.39-.087s1.011.477 1.184.564.289.13.332.202c.045.072.045.419-.1.824zm-3.423-14.416c-6.627 0-12 5.373-12 12s5.373 12 12 12 12-5.373 12-12-5.373-12-12-12zm.029 18.88c-1.161 0-2.305-.292-3.318-.844l-3.677.964.984-3.595c-.607-1.052-.927-2.246-.926-3.468.001-3.825 3.113-6.937 6.937-6.937 1.856.001 3.598.723 4.907 2.034 1.31 1.311 2.031 3.054 2.03 4.908-.001 3.825-3.113 6.938-6.937 6.938z"/></svg>
+    </button>
+
+    <!-- =====================================================================
+         6. MODAL DE DIAGNÓSTICO DA CONEXÃO CSV
+    ====================================================================== -->
+    <div id="diag-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="diag-modal-title">
+        <div class="modal-box">
+            <div class="modal-head">
+                <h3 id="diag-modal-title" style="font-family:var(--font-display);font-weight:700;font-size:1rem;">Diagnóstico da Planilha Google Sheets</h3>
+                <button type="button" onclick="closeDiagModal()" style="color:var(--text-muted);font-size:1.25rem;padding:0.25rem 0.5rem;" aria-label="Fechar">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="diag-card" id="diag-content">
+                    <!-- Preenchido via JS de forma sanitizada -->
+                </div>
+                <div style="display:flex;gap:0.75rem;justify-content:flex-end;">
+                    <button type="button" onclick="forceRefreshCatalog(); closeDiagModal();" class="btn-primary-amber" style="padding:0.65rem 1.2rem;font-size:0.82rem;">
+                        Sincronizar Agora
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- =====================================================================
+         JAVASCRIPT PRINCIPAL
+    ====================================================================== -->
+    <script>
+        // 1. CONFIGURAÇÕES OBRIGATÓRIAS NO TOPO
+        const WHATSAPP_NUMBER = "5549988287349";
+        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTaNKGlSpZ0GZj4-sTIf54Xjw_AtMLFEqNidPxKPYq4HbHPS3EK4R9TrTkzWI6BTVVjndpdGmoIUqA7/pub?gid=0&single=true&output=csv";
+
+        // Dicionário completo de cores em português
+        const COLOR_MAP = {
+            'preto': '#18181B',
+            'branco': '#F8FAFC',
+            'cinza': '#64748B',
+            'prata': '#CBD5E1',
+            'ciano': '#06B6D4',
+            'azul': '#2563EB',
+            'azul marinho': '#1E3A8A',
+            'verde': '#10B981',
+            'amarelo': '#EAB308',
+            'laranja': '#F59E0B',
+            'vermelho': '#DC2626',
+            'rosa': '#EC4899',
+            'roxo': '#9333EA',
+            'marrom': '#78350F',
+            'bege': '#D6C7B2',
+            'dourado': '#D97706',
+            'amadeirado': '#B45309',
+            'translucido': '#BAE6FD',
+            'translúcido': '#BAE6FD',
+            'fosco': '#27272A'
+        };
+
+        // Fallback elegante caso a planilha esteja temporariamente vazia ou offline
+        const FALLBACK_PRODUCTS = [
+            {
+                id: 'BMW-01',
+                nome: 'Suporte Articulado para Headset',
+                categoria: 'Setup & Gamer',
+                preco: 54.90,
+                descricao: 'Fixação firme sob a mesa em PETG reforçado. Mantém seu fone protegido e organizado.',
+                cores: ['Preto', 'Branco', 'Ciano', 'Laranja'],
+                imagem: '',
+                status: 'Disponível',
+                destaque: 'Mais Vendido'
+            },
+            {
+                id: 'BMW-02',
+                nome: 'Organizador Modular Hexagonal',
+                categoria: 'Organizadores',
+                preco: 68.00,
+                descricao: 'Sistema encaixável em PLA Premium para canetas, cartões SD e ferramentas de bancada.',
+                cores: ['Preto', 'Branco', 'Amadeirado', 'Cinza'],
+                imagem: '',
+                status: 'Disponível',
+                destaque: ''
+            },
+            {
+                id: 'BMW-03',
+                nome: 'Chaveiro Personalizado Tag NFC',
+                categoria: 'Chaveiros',
+                preco: 24.90,
+                descricao: 'Impressão bicolor em PLA com tag NFC interna programável para Instagram, Wi-Fi ou Pix.',
+                cores: ['Preto', 'Ciano', 'Laranja', 'Rosa'],
+                imagem: '',
+                status: 'Sob Encomenda',
+                destaque: 'Personalizável'
+            }
+        ];
+
+        // Estado global da aplicação
+        let products = [];
+        let selectedColors = {};
+        let activeCategory = 'Todos';
+        let searchQuery = '';
+        let diagState = {
+            status: 'Carregando...',
+            lastSync: '-',
+            delimiter: ',',
+            totalRows: 0,
+            visibleCount: 0,
+            headersDetected: [],
+            errorMessage: ''
+        };
+
+        // =====================================================================
+        // 2. SEGURANÇA: SANITIZAÇÃO XSS & VALIDAÇÃO DE URL
+        // =====================================================================
+        function escapeHTML(str) {
+            if (str === null || str === undefined) return '';
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function sanitizeImageUrl(rawUrl) {
+            if (!rawUrl) return '';
+            const trimmed = String(rawUrl).trim();
+
+            // Converte links do Google Drive (/file/d/ID/view ou ?id=ID) para URL direta
+            const fileMatch = trimmed.match(/^https:\/\/drive\.google\.com\/file\/d\/([a-zA-Z0-9_-]+)/);
+            if (fileMatch && fileMatch[1]) {
+                return `https://lh3.googleusercontent.com/d/${fileMatch[1]}`;
+            }
+
+            const idMatch = trimmed.match(/^https:\/\/drive\.google\.com\/(?:open|uc)\?(?:.*&)?id=([a-zA-Z0-9_-]+)/);
+            if (idMatch && idMatch[1]) {
+                return `https://lh3.googleusercontent.com/d/${idMatch[1]}`;
+            }
+
+            // Aceita apenas https:// ou data:image/
+            if (/^https:\/\//i.test(trimmed) || /^data:image\/(png|jpeg|jpg|webp|gif);base64,/i.test(trimmed)) {
+                return trimmed;
+            }
+
+            return '';
+        }
+
+        function sanitizeHexColor(hex) {
+            const clean = String(hex || '').trim();
+            if (/^#[0-9A-Fa-f]{3}([0-9A-Fa-f]{3})?$/.test(clean)) {
+                return clean;
+            }
+            return '#64748B';
+        }
+
+        // =====================================================================
+        // 3. PARSER CSV ROBUSTO (BOM UTF-8, Auto-delimitador ',' ou ';', Aspas)
+        // =====================================================================
+        function detectDelimiter(text) {
+            const firstLine = text.split('\n')[0] || '';
+            let commas = 0;
+            let semicolons = 0;
+            let inQuotes = false;
+
+            for (let i = 0; i < firstLine.length; i++) {
+                const ch = firstLine[i];
+                if (ch === '"') inQuotes = !inQuotes;
+                else if (!inQuotes) {
+                    if (ch === ',') commas++;
+                    else if (ch === ';') semicolons++;
+                }
+            }
+            return semicolons > commas ? ';' : ',';
+        }
+
+        function parseCSV(rawText) {
+            // Remove BOM UTF-8 (\uFEFF) e normaliza quebras de linha
+            const text = rawText.replace(/^\uFEFF/, '').replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+            const delimiter = detectDelimiter(text);
+            diagState.delimiter = delimiter;
+
+            const rows = [];
+            let currentRow = [];
+            let currentField = '';
+            let insideQuotes = false;
+
+            for (let i = 0; i < text.length; i++) {
+                const char = text[i];
+                const nextChar = text[i + 1];
+
+                if (char === '"') {
+                    if (insideQuotes && nextChar === '"') {
+                        currentField += '"';
+                        i++;
+                    } else {
+                        insideQuotes = !insideQuotes;
+                    }
+                } else if (char === delimiter && !insideQuotes) {
+                    currentRow.push(currentField.trim());
+                    currentField = '';
+                } else if (char === '\n' && !insideQuotes) {
+                    currentRow.push(currentField.trim());
+                    if (currentRow.some(cell => cell !== '')) {
+                        rows.push(currentRow);
+                    }
+                    currentRow = [];
+                    currentField = '';
+                } else {
+                    currentField += char;
+                }
+            }
+
+            if (currentField !== '' || currentRow.length > 0) {
+                currentRow.push(currentField.trim());
+                if (currentRow.some(cell => cell !== '')) {
+                    rows.push(currentRow);
+                }
+            }
+
+            return rows;
+        }
+
+        function normalizeHeader(header) {
+            return String(header || '')
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .replace(/[^a-z0-9]/g, '');
+        }
+
+        function mapRowsToProducts(rows) {
+            if (!rows || rows.length < 2) return [];
+
+            const normalizedHeaders = rows[0].map(normalizeHeader);
+            diagState.headersDetected = normalizedHeaders;
+
+            const findIdx = (aliases) => normalizedHeaders.findIndex(h => aliases.includes(h));
+
+            const idxId = findIdx(['id', 'codigo', 'sku', 'ref']);
+            const idxNome = findIdx(['nome', 'produto', 'titulo', 'item']);
+            const idxCategoria = findIdx(['categoria', 'categorias', 'tipo', 'linha']);
+            const idxPreco = findIdx(['preco', 'valor', 'price']);
+            const idxDescricao = findIdx(['descricao', 'detalhes', 'description', 'obs']);
+            const idxCores = findIdx(['cores', 'cor', 'filamentos', 'variacoes']);
+            const idxImagem = findIdx(['imagem', 'foto', 'url', 'image', 'linkimagem']);
+            const idxStatus = findIdx(['status', 'disponibilidade', 'situacao']);
+            const idxDestaque = findIdx(['destaque', 'tag', 'selo', 'badge']);
+
+            const list = [];
+
+            for (let i = 1; i < rows.length; i++) {
+                const row = rows[i];
+                const nome = idxNome >= 0 ? (row[idxNome] || '').trim() : '';
+                if (!nome) continue;
+
+                const rawStatus = idxStatus >= 0 ? (row[idxStatus] || 'Disponível').trim() : 'Disponível';
+                if (rawStatus.toLowerCase() === 'oculto') continue;
+
+                const id = (idxId >= 0 && row[idxId]) ? row[idxId].trim() : `BMW-${String(i).padStart(2, '0')}`;
+                const categoria = (idxCategoria >= 0 && row[idxCategoria]) ? row[idxCategoria].trim() : 'Geral';
+                const preco = parsePrice(idxPreco >= 0 ? row[idxPreco] : '0');
+                const descricao = idxDescricao >= 0 ? (row[idxDescricao] || '').trim() : '';
+
+                const rawCores = idxCores >= 0 ? (row[idxCores] || '') : '';
+                const cores = rawCores
+                    .split(',')
+                    .map(c => c.trim())
+                    .filter(Boolean);
+                if (cores.length === 0) cores.push('Preto');
+
+                const imagem = sanitizeImageUrl(idxImagem >= 0 ? row[idxImagem] : '');
+                const status = normalizeStatus(rawStatus);
+                const destaque = idxDestaque >= 0 ? (row[idxDestaque] || '').trim() : '';
+
+                list.push({
+                    id,
+                    nome,
+                    categoria,
+                    preco,
+                    descricao,
+                    cores,
+                    imagem,
+                    status,
+                    destaque
+                });
+            }
+
+            return list;
+        }
+
+        function parsePrice(raw) {
+            if (typeof raw === 'number') return raw;
+            const str = String(raw || '0').replace(/R\$/gi, '').replace(/\s+/g, '');
+            const normalized = str.includes(',')
+                ? str.replace(/\./g, '').replace(',', '.')
+                : str;
+            const num = parseFloat(normalized);
+            return isNaN(num) ? 0 : num;
+        }
+
+        function formatBRL(val) {
+            return Number(val || 0).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function normalizeStatus(raw) {
+            const lower = String(raw || '').toLowerCase();
+            if (lower.includes('esgotado') || lower.includes('indispon')) return 'Esgotado';
+            if (lower.includes('encomenda')) return 'Sob Encomenda';
+            return 'Disponível';
+        }
+
+        function parseColorToken(token) {
+            const raw = String(token || '').trim();
+            if (raw.includes(':')) {
+                const parts = raw.split(':');
+                return {
+                    label: parts[0].trim() || 'Cor',
+                    hex: sanitizeHexColor(parts[1])
+                };
+            }
+            const key = raw.toLowerCase();
+            return {
+                label: raw,
+                hex: COLOR_MAP[key] || '#64748B'
+            };
+        }
+
+        // =====================================================================
+        // 4. FETCH DO GOOGLE SHEETS & RENDERIZAÇÃO
+        // =====================================================================
+        async function loadCatalog(isManualRefresh = false) {
+            const loadingBox = document.getElementById('loading-box');
+            const fallbackAlert = document.getElementById('fallback-alert');
+            const syncPill = document.getElementById('sync-status-pill');
+
+            loadingBox.classList.remove('hidden');
+            fallbackAlert.classList.add('hidden');
+
+            try {
+                const separator = SHEET_CSV_URL.includes('?') ? '&' : '?';
+                const fetchUrl = `${SHEET_CSV_URL}${separator}_cb=${Date.now()}`;
+
+                const response = await fetch(fetchUrl, { cache: 'no-store' });
+                if (!response.ok) {
+                    throw new Error(`HTTP ${response.status}`);
+                }
+
+                const csvText = await response.text();
+                const rows = parseCSV(csvText);
+                diagState.totalRows = Math.max(0, rows.length - 1);
+
+                const parsed = mapRowsToProducts(rows);
+                diagState.visibleCount = parsed.length;
+                diagState.lastSync = new Date().toLocaleTimeString('pt-BR');
+                diagState.errorMessage = '';
+
+                if (parsed.length === 0) {
+                    diagState.status = 'Planilha conectada (0 itens visíveis — exibindo fallback)';
+                    products = [...FALLBACK_PRODUCTS];
+                    showFallbackBanner('Planilha sem itens ativos:', 'Nenhum item visível foi encontrado na aba publicada. Exibindo peças de demonstração.');
+                } else {
+                    diagState.status = 'Conectado e sincronizado com sucesso';
+                    products = parsed;
+                    syncPill.classList.remove('hidden');
+                    if (isManualRefresh) {
+                        showToast(`Catálogo atualizado (${parsed.length} itens carregados).`);
+                    }
+                }
+            } catch (err) {
+                diagState.status = 'Falha na conexão (Modo Offline/Fallback)';
+                diagState.lastSync = new Date().toLocaleTimeString('pt-BR');
+                diagState.errorMessage = err.message || 'Erro de rede';
+                products = [...FALLBACK_PRODUCTS];
+                syncPill.classList.add('hidden');
+                showFallbackBanner('Modo Offline / Fallback:', 'Não foi possível acessar a planilha do Google Sheets agora. Exibindo vitrine de demonstração.');
+            } finally {
+                loadingBox.classList.add('hidden');
+                products.forEach(item => {
+                    if (!selectedColors[item.id] && item.cores.length > 0) {
+                        selectedColors[item.id] = item.cores[0];
+                    }
+                });
+                renderCategories();
+                renderProducts();
+            }
+        }
+
+        function forceRefreshCatalog() {
+            loadCatalog(true);
+        }
+
+        function showFallbackBanner(title, text) {
+            document.getElementById('fallback-title').textContent = title;
+            document.getElementById('fallback-text').textContent = text;
+            document.getElementById('fallback-alert').classList.remove('hidden');
+        }
+
+        function renderCategories() {
+            const bar = document.getElementById('category-bar');
+            const categories = ['Todos', ...new Set(products.map(p => p.categoria))];
+
+            if (!categories.includes(activeCategory)) {
+                activeCategory = 'Todos';
+            }
+
+            bar.innerHTML = categories.map(cat => {
+                const safeCat = escapeHTML(cat);
+                const isActive = activeCategory === cat;
+                return `<button type="button" class="cat-pill ${isActive ? 'active' : ''}" data-category="${safeCat}">${safeCat}</button>`;
+            }).join('');
+
+            bar.querySelectorAll('.cat-pill').forEach(btn => {
+                btn.addEventListener('click', () => {
+                    activeCategory = btn.getAttribute('data-category');
+                    renderCategories();
+                    renderProducts();
+                });
+            });
+        }
+
+        function renderProducts() {
+            const grid = document.getElementById('products-grid');
+            const emptyBox = document.getElementById('empty-box');
+
+            const filtered = products.filter(p => {
+                const matchCat = activeCategory === 'Todos' || p.categoria === activeCategory;
+                const q = searchQuery.toLowerCase();
+                const matchQuery = !q ||
+                    p.nome.toLowerCase().includes(q) ||
+                    p.id.toLowerCase().includes(q) ||
+                    p.categoria.toLowerCase().includes(q) ||
+                    p.descricao.toLowerCase().includes(q);
+                return matchCat && matchQuery;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyBox.classList.remove('hidden');
+                return;
+            }
+
+            emptyBox.classList.add('hidden');
+
+            grid.innerHTML = filtered.map(item => {
+                const safeId = escapeHTML(item.id);
+                const safeNome = escapeHTML(item.nome);
+                const safeCat = escapeHTML(item.categoria);
+                const safeDesc = escapeHTML(item.descricao);
+                const safeDestaque = escapeHTML(item.destaque);
+                const formattedPrice = formatBRL(item.preco);
+
+                const activeToken = selectedColors[item.id] || item.cores[0];
+                const activeColor = parseColorToken(activeToken);
+                const isSoldOut = item.status === 'Esgotado';
+
+                let statusClass = 'status-available';
+                if (item.status === 'Sob Encomenda') statusClass = 'status-custom';
+                else if (isSoldOut) statusClass = 'status-soldout';
+
+                // Gerar bolinhas de cor
+                const dotsHtml = item.cores.map(token => {
+                    const parsed = parseColorToken(token);
+                    const safeToken = escapeHTML(token);
+                    const safeLabel = escapeHTML(parsed.label);
+                    const isSelected = token === activeToken;
+                    return `<button type="button"
+                                    class="color-dot ${isSelected ? 'selected' : ''}"
+                                    style="background-color:${parsed.hex};"
+                                    title="${safeLabel}"
+                                    aria-label="Selecionar cor ${safeLabel}"
+                                    data-product-id="${safeId}"
+                                    data-color-token="${safeToken}"></button>`;
+                }).join('');
+
+                // Imagem sanitizada com loading="lazy" e fallback SVG no onerror
+                const fallbackSvgHtml = `
+                    <div class="card-fallback-svg">
+                        <svg width="64" height="64" viewBox="0 0 32 32" fill="none">
+                            <path d="M7 11L9 4L14 8.5" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M25 11L23 4L18 8.5" stroke="#F59E0B" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+                            <path d="M16 7L26 12.5V23.5L16 29L6 23.5V12.5L16 7Z" stroke="#06B6D4" stroke-width="2" stroke-linejoin="round"/>
+                            <path d="M16 18L26 12.5M16 18V29M16 18L6 12.5" stroke="#06B6D4" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                        </svg>
+                        <span style="font-size:0.72rem;color:var(--text-muted);font-weight:600;">Bitmeow 3D • ${safeCat}</span>
+                    </div>`;
+
+                const mediaHtml = item.imagem
+                    ? `<img src="${escapeHTML(item.imagem)}" alt="${safeNome}" loading="lazy" decoding="async"
+                            onerror="this.classList.add('hidden'); this.nextElementSibling.classList.remove('hidden');">
+                       <div class="hidden" style="width:100%;height:100%;">${fallbackSvgHtml}</div>`
+                    : fallbackSvgHtml;
+
+                // Link dinâmico do WhatsApp atualizado com peça, ID, preço e cor selecionada
+                const waHref = buildWhatsAppProductUrl(item, activeColor.label);
+
+                const actionHtml = isSoldOut
+                    ? `<button type="button" class="btn-disabled-card" disabled>Esgotado</button>`
+                    : `<a href="${waHref}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-card">
+                           <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                           <span>Pedir no WhatsApp</span>
+                       </a>`;
+
+                return `
+                    <article class="product-card ${isSoldOut ? 'sold-out' : ''}">
+                        <div>
+                            <div class="card-media">
+                                ${mediaHtml}
+                                <div class="badge-top-left">
+                                    <span class="badge-category">${safeCat}</span>
+                                    ${safeDestaque ? `<span class="badge-highlight">${safeDestaque}</span>` : ''}
+                                </div>
+                                <span class="badge-status ${statusClass}">${escapeHTML(item.status)}</span>
+                            </div>
+
+                            <div class="card-body">
+                                <div class="card-meta-row">
+                                    <span class="card-id">${safeId}</span>
+                                </div>
+                                <h3 class="card-title">${safeNome}</h3>
+                                <p class="card-desc">${safeDesc}</p>
+
+                                <div>
+                                    <div class="color-selector-header">
+                                        <span class="color-selector-label">Cor do filamento:</span>
+                                        <span class="color-selector-value">${escapeHTML(activeColor.label)}</span>
+                                    </div>
+                                    <div class="color-dots-row">
+                                        ${dotsHtml}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="card-footer">
+                            <div>
+                                <span class="price-label">Valor</span>
+                                <span class="price-value">${formattedPrice}</span>
+                            </div>
+                            ${actionHtml}
+                        </div>
+                    </article>
+                `;
+            }).join('');
+
+            // Bind seguro dos cliques nas bolinhas de cor
+            grid.querySelectorAll('.color-dot').forEach(dot => {
+                dot.addEventListener('click', () => {
+                    const pid = dot.getAttribute('data-product-id');
+                    const token = dot.getAttribute('data-color-token');
+                    selectedColors[pid] = token;
+                    renderProducts();
+                });
+            });
+        }
+
+        function buildWhatsAppProductUrl(product, colorLabel) {
+            const msg = `Olá, *Bitmeow Impressão 3D*! 🐱🧊\nGostaria de pedir este item do catálogo:\n\n` +
+                        `• *Peça:* ${product.nome}\n` +
+                        `• *Código:* ${product.id}\n` +
+                        `• *Cor selecionada:* ${colorLabel}\n` +
+                        `• *Valor:* ${formatBRL(product.preco)}\n\n` +
+                        `Podemos combinar o pagamento e a entrega?`;
+            return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+        }
+
+        function handleSearch(val) {
+            searchQuery = val.trim();
+            renderProducts();
+        }
+
+        function resetFilters() {
+            activeCategory = 'Todos';
+            searchQuery = '';
+            document.getElementById('search-input').value = '';
+            renderCategories();
+            renderProducts();
+        }
+
+        // =====================================================================
+        // 5. ORÇAMENTO STL & WHATSAPP GERAL
+        // =====================================================================
+        function submitStlOrder(event) {
+            event.preventDefault();
+            const link = document.getElementById('stl-link').value.trim();
+            const material = document.getElementById('stl-material').value;
+            const color = document.getElementById('stl-color').value.trim();
+            const notes = document.getElementById('stl-notes').value.trim();
+
+            let msg = `Olá, *Bitmeow Impressão 3D*! 🐱🧊\nGostaria de um *Orçamento Sob Encomenda (Arquivo STL)*:\n\n` +
+                      `• *Modelo / Link:* ${link}\n` +
+                      `• *Material:* ${material}\n` +
+                      `• *Cor desejada:* ${color}\n`;
+
+            if (notes) {
+                msg += `• *Observações:* ${notes}\n`;
+            }
+            msg += `\nAguardo o cálculo de valor e prazo!`;
+
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        function openGeneralWhatsApp() {
+            const msg = `Olá, *Bitmeow Impressão 3D*! 🐱🧊 Vim pelo catálogo online e gostaria de tirar uma dúvida.`;
+            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
+            window.open(url, '_blank', 'noopener,noreferrer');
+        }
+
+        // =====================================================================
+        // 6. UI AUXILIAR (MENU MOBILE, MODAL DIAGNÓSTICO E TOAST)
+        // =====================================================================
+        function toggleMobileMenu() {
+            document.getElementById('mobile-drawer').classList.toggle('open');
+        }
+
+        function openDiagModal() {
+            const container = document.getElementById('diag-content');
+            const headersText = diagState.headersDetected.length > 0
+                ? diagState.headersDetected.join(', ')
+                : 'Nenhuma coluna detectada';
+
+            container.innerHTML = `
+                <div class="diag-row"><span style="color:var(--text-muted);">Status:</span><strong>${escapeHTML(diagState.status)}</strong></div>
+                <div class="diag-row"><span style="color:var(--text-muted);">Última verificação:</span><span>${escapeHTML(diagState.lastSync)}</span></div>
+                <div class="diag-row"><span style="color:var(--text-muted);">Delimitador CSV:</span><code>${escapeHTML(diagState.delimiter)}</code></div>
+                <div class="diag-row"><span style="color:var(--text-muted);">Linhas lidas / Visíveis:</span><span>${diagState.totalRows} lidas / ${diagState.visibleCount} na vitrine</span></div>
+                <div class="diag-row"><span style="color:var(--text-muted);">Colunas reconhecidas:</span><span style="text-align:right;max-width:60%;">${escapeHTML(headersText)}</span></div>
+                <div class="diag-row"><span style="color:var(--text-muted);">WhatsApp configurado:</span><span>+${escapeHTML(WHATSAPP_NUMBER)}</span></div>
+                ${diagState.errorMessage ? `<div class="diag-row"><span style="color:#F87171;">Detalhe do erro:</span><span style="color:#F87171;">${escapeHTML(diagState.errorMessage)}</span></div>` : ''}
+            `;
+            document.getElementById('diag-modal').classList.add('open');
+        }
+
+        function closeDiagModal() {
+            document.getElementById('diag-modal').classList.remove('open');
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            toast.textContent = message;
+            toast.classList.add('show');
+            setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3400);
+        }
+
+        // Inicialização ao carregar o DOM
+        document.addEventListener('DOMContentLoaded', () => {
+            document.getElementById('footer-year').textContent = new Date().getFullYear();
+            loadCatalog(false);
+        });
+    </script>
+</body>
+</html>
