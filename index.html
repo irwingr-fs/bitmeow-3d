@@ -2431,6 +2431,16 @@
         // =====================================================================
         // 4. SINCRONIZAÇÃO, CARROSSEL E RENDERIZAÇÃO DO CATÁLOGO
         // =====================================================================
+        function isHighlightEnabled(rawHighlight) {
+            if (rawHighlight === null || rawHighlight === undefined) return false;
+            const normalized = String(rawHighlight)
+                .trim()
+                .toLowerCase()
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '');
+            return normalized === 'sim';
+        }
+
         async function loadCatalog(isManualRefresh = false) {
             const loadingBox = document.getElementById('loading-box');
             const fallbackAlert = document.getElementById('fallback-alert');
@@ -2454,7 +2464,7 @@
 
                 const parsed = mapRowsToProducts(rows);
                 diagState.visibleCount = parsed.length;
-                diagState.featuredCount = parsed.filter(p => Boolean(p.destaque)).length;
+                diagState.featuredCount = parsed.filter(p => isHighlightEnabled(p.destaque)).length;
                 diagState.totalPhotosCount = parsed.reduce((acc, p) => acc + p.imagens.length, 0);
                 diagState.lastSync = new Date().toLocaleTimeString('pt-BR');
                 diagState.errorMessage = '';
@@ -2593,7 +2603,7 @@
                 const activeToken = selectedColors[item.internalKey] || item.cores[0];
                 const activeColor = parseColorToken(activeToken);
                 const isSoldOut = item.status === 'Esgotado';
-                const isFeatured = Boolean(item.destaque && item.destaque.trim() !== '') && !isSoldOut;
+                const isFeatured = isHighlightEnabled(item.destaque) && !isSoldOut;
 
                 let statusClass = 'status-available';
                 if (item.status === 'Sob Encomenda') statusClass = 'status-custom';
