@@ -1279,6 +1279,45 @@
         .book-aura { animation: book-glow-pulse 2s ease-in-out infinite; }
         .book-text-line { stroke-dasharray: 18; animation: page-flip-line 1.8s ease-in-out infinite; }
 
+        /* Animação do Gatinho Imprimindo em 3D (Catálogo Vazio / Todos Ocultos) */
+        .printer-stage {
+            width: 156px;
+            height: 118px;
+            margin: 0 auto 0.85rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes printer-nozzle-move {
+            0%, 100% { transform: translateX(-14px); }
+            50% { transform: translateX(14px); }
+        }
+
+        @keyframes print-layer-grow {
+            0%, 15% { transform: scaleY(0.25); opacity: 0.65; }
+            75%, 100% { transform: scaleY(1); opacity: 1; }
+        }
+
+        @keyframes printer-cat-peek {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-2px); }
+        }
+
+        .printer-head-group {
+            animation: printer-nozzle-move 2.2s ease-in-out infinite;
+        }
+
+        .printed-piece-layer {
+            transform-origin: center bottom;
+            transform-box: fill-box;
+            animation: print-layer-grow 3.2s ease-in-out infinite;
+        }
+
+        .printer-cat-group {
+            animation: printer-cat-peek 2.5s ease-in-out infinite;
+        }
+
         .fallback-banner {
             display: flex;
             flex-direction: column;
@@ -1971,7 +2010,53 @@
             <!-- Grid Responsivo de Cards -->
             <div id="products-grid" class="products-grid"></div>
 
-            <!-- Estado Vazio (Busca sem resultados) -->
+            <!-- Estado de Catálogo Vazio / Todos Ocultos (Gatinho Imprimindo em 3D) -->
+            <div id="updating-catalog-box" class="state-box hidden">
+                <div class="printer-stage" aria-hidden="true">
+                    <svg width="152" height="114" viewBox="0 0 152 114" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <!-- Pórtico da Impressora 3D -->
+                        <rect x="26" y="18" width="6" height="82" rx="2" fill="#1E1E2E" stroke="#8938F5" stroke-width="1.6"/>
+                        <rect x="120" y="18" width="6" height="82" rx="2" fill="#1E1E2E" stroke="#8938F5" stroke-width="1.6"/>
+                        <rect x="22" y="14" width="108" height="7" rx="3" fill="#0D0D14" stroke="#8938F5" stroke-width="1.8"/>
+
+                        <!-- Gatinho Maker espiando sobre o pórtico da impressora -->
+                        <g class="printer-cat-group">
+                            <polygon points="62,14 65,3 73,12" fill="#050507" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                            <polygon points="64.5,13 66.2,6.5 70.5,12" fill="#8938F5"/>
+                            <polygon points="90,14 87,3 79,12" fill="#050507" stroke="#FFFFFF" stroke-width="2" stroke-linejoin="round"/>
+                            <polygon points="87.5,13 85.8,6.5 81.5,12" fill="#8938F5"/>
+                            <rect x="61" y="10" width="30" height="10" rx="4" fill="#050507" stroke="#FFFFFF" stroke-width="2"/>
+                            <rect x="67" y="13" width="5" height="3.5" rx="1" fill="#F5C419"/>
+                            <rect x="80" y="13" width="5" height="3.5" rx="1" fill="#F5C419"/>
+                        </g>
+
+                        <!-- Mesa aquecida -->
+                        <rect x="36" y="88" width="80" height="6" rx="2" fill="#13131F" stroke="#F5C419" stroke-width="1.8"/>
+                        <rect x="20" y="96" width="112" height="6" rx="2.5" fill="#0D0D14" stroke="#1E1E2E" stroke-width="1.6"/>
+
+                        <!-- Peça sendo impressa camada por camada na mesa -->
+                        <g class="printed-piece-layer">
+                            <polygon points="63,88 76,62 89,88" fill="rgba(137, 56, 245, 0.28)" stroke="#8938F5" stroke-width="2" stroke-linejoin="round"/>
+                            <line x1="67" y1="81" x2="85" y2="81" stroke="#F5C419" stroke-width="1.6" stroke-linecap="round"/>
+                            <line x1="70" y1="74" x2="82" y2="74" stroke="#FFFFFF" stroke-width="1.6" stroke-linecap="round"/>
+                        </g>
+
+                        <!-- Trilho e Cabeça Extrusora Móvel -->
+                        <line x1="32" y1="42" x2="120" y2="42" stroke="#8938F5" stroke-width="2"/>
+                        <g class="printer-head-group">
+                            <rect x="65" y="34" width="22" height="16" rx="3" fill="#0D0D14" stroke="#FFFFFF" stroke-width="2"/>
+                            <circle cx="76" cy="42" r="3" fill="#F5C419"/>
+                            <polygon points="71,50 81,50 76,58" fill="#F5C419"/>
+                            <!-- Fio de filamento descendo até a camada -->
+                            <line x1="76" y1="58" x2="76" y2="63" stroke="#F5C419" stroke-width="1.8" stroke-dasharray="2 2"/>
+                        </g>
+                    </svg>
+                </div>
+                <h3 style="font-size:1.15rem;color:#FFFFFF;font-weight:800;margin-bottom:0.35rem;">Estamos atualizando nossos produtos</h3>
+                <p style="font-size:0.86rem;color:var(--text-muted);max-width:26rem;margin:0 auto;">Nosso gatinho maker está preparando e calibrando novas peças em 3D. Volte em instantes ou fale conosco pelo WhatsApp.</p>
+            </div>
+
+            <!-- Estado Vazio (Busca ou filtro sem resultados) -->
             <div id="empty-box" class="state-box hidden">
                 <h3 style="font-size:1.15rem;margin-bottom:0.35rem;">Nenhuma peça encontrada</h3>
                 <p style="font-size:0.85rem;color:var(--text-muted);margin-bottom:1.25rem;">Tente outro termo na busca ou limpe o filtro de categoria.</p>
@@ -2181,7 +2266,7 @@
             'translúcido': '#BAE6FD'
         };
 
-        // Catálogo demonstrativo caso ainda não haja itens ativos cadastrados
+        // Catálogo demonstrativo usado apenas quando a conexão falhar completamente
         const DEMO_PRODUCTS = [
             {
                 internalKey: 'item-demo-1',
@@ -2581,18 +2666,11 @@
                 diagState.lastSync = new Date().toLocaleTimeString('pt-BR');
                 diagState.errorMessage = '';
 
-                if (parsed.length === 0) {
-                    diagState.status = 'Catálogo conectado (exibindo vitrine demonstrativa)';
-                    products = [...DEMO_PRODUCTS];
-                    syncPill.classList.remove('hidden');
-                    showFallbackBanner('Vitrine Demonstrativa:', 'Exibindo peças de exemplo da Bitmeow Impressão 3D.');
-                } else {
-                    diagState.status = 'Conectado e sincronizado com sucesso';
-                    products = parsed;
-                    syncPill.classList.remove('hidden');
-                    if (isManualRefresh) {
-                        showToast(`Catálogo atualizado (${parsed.length} itens e ${diagState.totalPhotosCount} fotos).`);
-                    }
+                diagState.status = 'Conectado e sincronizado com sucesso';
+                products = parsed;
+                syncPill.classList.remove('hidden');
+                if (isManualRefresh) {
+                    showToast(`Catálogo atualizado (${parsed.length} itens e ${diagState.totalPhotosCount} fotos).`);
                 }
             } catch (err) {
                 diagState.status = 'Modo Demonstração (Offline)';
@@ -2690,7 +2768,18 @@
 
         function renderProducts() {
             const grid = document.getElementById('products-grid');
+            const updatingBox = document.getElementById('updating-catalog-box');
             const emptyBox = document.getElementById('empty-box');
+
+            // Quando o catálogo está vazio ou todos os itens estão ocultos
+            if (products.length === 0) {
+                grid.innerHTML = '';
+                emptyBox.classList.add('hidden');
+                updatingBox.classList.remove('hidden');
+                return;
+            }
+
+            updatingBox.classList.add('hidden');
 
             const filtered = products.filter(p => {
                 const matchCat = activeCategory === 'Todos'
