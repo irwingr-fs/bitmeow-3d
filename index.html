@@ -601,9 +601,121 @@
         @media (min-width: 640px) {
             .section-title { font-size: 2.25rem; }
         }
+
+        /* Busca e Filtros de Categoria */
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+        }
+
+        @media (min-width: 768px) {
+            .search-wrapper { width: 19rem; }
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 0.9rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-dim);
+            pointer-events: none;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 0.72rem 1rem 0.72rem 2.5rem;
+            border-radius: 0.85rem;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: #FFFFFF;
+            font-size: 0.875rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .search-input:focus {
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px var(--purple-glow);
+        }
+
+        .category-bar {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 1.75rem;
+        }
+
+        .cat-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.35rem;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            transition: all 0.2s;
+        }
+
+        .cat-pill:hover {
+            border-color: var(--purple);
+            color: #FFFFFF;
+        }
+
+        .cat-pill.active {
+            background: var(--purple);
+            border-color: var(--purple-hover);
+            color: #FFFFFF;
+            box-shadow: 0 4px 16px var(--purple-glow);
+        }
+
+        .cat-pill.featured-pill {
+            border-color: rgba(245, 196, 25, 0.45);
+            color: var(--gold);
+        }
+
+        .cat-pill.featured-pill:hover {
+            border-color: var(--gold);
+            background: rgba(245, 196, 25, 0.12);
+        }
+
+        .cat-pill.featured-pill.active {
+            background: var(--gold);
+            border-color: var(--gold-hover);
+            color: #050507;
+            box-shadow: 0 4px 16px var(--gold-glow);
+        }
+
+        /* Grade Responsiva lado a lado (inclui itens em destaque com o mesmo tamanho de card) */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 0.85rem;
+            align-items: stretch;
+        }
+
+        @media (min-width: 768px) {
+            .products-grid {
+                grid-template-columns: repeat(3, minmax(0, 1fr));
+                gap: 1.35rem;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .products-grid {
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
         /* Card de Produto */
         .product-card {
             position: relative;
+            width: 100%;
+            min-width: 0;
             background: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: 1.15rem;
@@ -2529,16 +2641,21 @@
 
         function renderCategories() {
             const bar = document.getElementById('category-bar');
-            const categories = ['Todos', ...new Set(products.map(p => p.categoria))];
+            const hasFeaturedItems = products.some(p => isHighlightEnabled(p.destaque) && p.status !== 'Esgotado');
+            const categories = ['Todos', ...(hasFeaturedItems ? ['__DESTAQUES__'] : []), ...new Set(products.map(p => p.categoria))];
 
             if (!categories.includes(activeCategory)) {
                 activeCategory = 'Todos';
             }
 
             bar.innerHTML = categories.map(cat => {
+                const isFeaturedFilter = cat === '__DESTAQUES__';
+                const displayLabel = isFeaturedFilter ? '★ Destaques' : cat;
                 const safeCat = escapeHTML(cat);
+                const safeLabel = escapeHTML(displayLabel);
                 const isActive = activeCategory === cat;
-                return `<button type="button" class="cat-pill ${isActive ? 'active' : ''}" data-category="${safeCat}">${safeCat}</button>`;
+                const extraClass = isFeaturedFilter ? 'featured-pill' : '';
+                return `<button type="button" class="cat-pill ${extraClass} ${isActive ? 'active' : ''}" data-category="${safeCat}">${safeLabel}</button>`;
             }).join('');
 
             bar.querySelectorAll('.cat-pill').forEach(btn => {
@@ -2576,7 +2693,11 @@
             const emptyBox = document.getElementById('empty-box');
 
             const filtered = products.filter(p => {
-                const matchCat = activeCategory === 'Todos' || p.categoria === activeCategory;
+                const matchCat = activeCategory === 'Todos'
+                    ? true
+                    : activeCategory === '__DESTAQUES__'
+                        ? (isHighlightEnabled(p.destaque) && p.status !== 'Esgotado')
+                        : p.categoria === activeCategory;
                 const q = searchQuery.toLowerCase();
                 const matchQuery = !q ||
                     p.nome.toLowerCase().includes(q) ||
