@@ -1077,11 +1077,28 @@
             font-size: 0.84rem;
             color: var(--text-muted);
             line-height: 1.55;
-            margin-bottom: 1.15rem;
+            margin-bottom: 0.45rem;
             display: -webkit-box;
             -webkit-line-clamp: 3;
             -webkit-box-orient: vertical;
             overflow: hidden;
+        }
+
+        .btn-read-more {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.76rem;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 1rem;
+            padding: 0.15rem 0;
+            transition: color 0.2s, transform 0.15s;
+        }
+
+        .btn-read-more:hover {
+            color: var(--gold-hover);
+            text-decoration: underline;
         }
 
         /* Seletor de Cores de Filamento */
@@ -1583,20 +1600,51 @@
         .lightbox-box {
             position: relative;
             width: 100%;
-            max-width: 52rem;
+            max-width: 64rem;
+            max-height: 92vh;
+            overflow-y: auto;
             background: var(--bg-card);
             border: 1px solid var(--purple);
             border-radius: 1.25rem;
-            overflow: hidden;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.9), 0 0 36px var(--purple-glow);
+            display: flex;
+            flex-direction: column;
+        }
+
+        .lightbox-main-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            background: var(--bg-card);
+        }
+
+        @media (min-width: 768px) {
+            .lightbox-main-grid {
+                grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+                align-items: stretch;
+            }
+        }
+
+        .lightbox-media-col {
+            display: flex;
+            flex-direction: column;
+            background: #050507;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        @media (min-width: 768px) {
+            .lightbox-media-col {
+                border-bottom: none;
+                border-right: 1px solid var(--border-color);
+            }
         }
 
         .lightbox-stage {
             position: relative;
             width: 100%;
-            height: 62vh;
-            min-height: 280px;
-            max-height: 620px;
+            height: 44vh;
+            min-height: 250px;
+            max-height: 500px;
+            flex: 1;
             background: #050507;
             display: flex;
             align-items: center;
@@ -1605,12 +1653,52 @@
             touch-action: pan-y;
         }
 
+        @media (min-width: 768px) {
+            .lightbox-stage {
+                height: 54vh;
+                min-height: 360px;
+                max-height: 540px;
+            }
+        }
+
         .lightbox-stage img {
             max-width: 100%;
             max-height: 100%;
             object-fit: contain;
             display: block;
             user-select: none;
+        }
+
+        .lightbox-details-panel {
+            padding: 1.35rem 1.5rem;
+            background: var(--bg-card);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            gap: 1.25rem;
+        }
+
+        .lightbox-meta-row {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.85rem;
+        }
+
+        .lightbox-full-desc {
+            font-size: 0.92rem;
+            color: var(--text-muted);
+            line-height: 1.65;
+            white-space: pre-line;
+            margin-bottom: 1.15rem;
+        }
+
+        .lightbox-color-box {
+            padding: 0.9rem 1rem;
+            border-radius: 0.85rem;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
         }
 
         .lightbox-nav {
@@ -1639,15 +1727,27 @@
         .lightbox-nav.prev { left: 1rem; }
         .lightbox-nav.next { right: 1rem; }
 
-        .lightbox-footer {
-            padding: 1rem 1.35rem;
-            background: var(--bg-main);
+        .lightbox-thumbs-bar {
+            padding: 0.75rem 1rem;
+            background: #08080D;
+            border-top: 1px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .lightbox-thumbs-bar:empty {
+            display: none;
+        }
+
+        .lightbox-cta-row {
+            padding-top: 1rem;
             border-top: 1px solid var(--border-color);
             display: flex;
             flex-wrap: wrap;
             align-items: center;
             justify-content: space-between;
-            gap: 0.75rem;
+            gap: 0.85rem;
         }
 
         .lightbox-thumbs {
@@ -2175,59 +2275,91 @@
     </button>
 
     <!-- =====================================================================
-         6. MODAL LIGHTBOX (VISUALIZAÇÃO DE FOTOS EM TELA CHEIA)
+         6. MODAL DE DETALHES DO PRODUTO (FOTO À ESQUERDA + DESCRIÇÃO AO LADO)
     ====================================================================== -->
     <div id="lightbox-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" onclick="if(event.target === this) closeLightbox();">
         <div class="lightbox-box">
             <div class="modal-head">
                 <div style="min-width:0;">
-                    <h3 id="lightbox-title" style="font-weight:700;font-size:1rem;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Visualização da Peça</h3>
-                    <span id="lightbox-subtitle" style="font-size:0.75rem;color:var(--gold);font-family:var(--font-mono);">1 / 1</span>
+                    <h3 id="lightbox-title" style="font-weight:800;font-size:1.12rem;color:#FFFFFF;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;">Detalhes da Peça</h3>
+                    <span id="lightbox-subtitle" style="font-size:0.78rem;color:var(--gold);font-family:var(--font-mono);">1 / 1</span>
                 </div>
-                <button type="button" onclick="closeLightbox()" style="color:var(--text-muted);font-size:1.5rem;padding:0.2rem 0.55rem;line-height:1;" aria-label="Fechar galeria">&times;</button>
+                <button type="button" onclick="closeLightbox()" style="color:var(--text-muted);font-size:1.5rem;padding:0.2rem 0.55rem;line-height:1;" aria-label="Fechar detalhes">&times;</button>
             </div>
 
-            <div class="lightbox-stage" id="lightbox-stage">
-                <button type="button" id="lightbox-prev" class="lightbox-nav prev" onclick="stepLightbox(-1)" aria-label="Foto anterior">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-                </button>
+            <div class="lightbox-main-grid">
+                <!-- Coluna Esquerda: Foto e Miniaturas -->
+                <div class="lightbox-media-col">
+                    <div class="lightbox-stage" id="lightbox-stage">
+                        <button type="button" id="lightbox-prev" class="lightbox-nav prev" onclick="stepLightbox(-1)" aria-label="Foto anterior">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                        </button>
 
-                <img id="lightbox-img" src="" alt="">
+                        <img id="lightbox-img" src="" alt="">
+                        <div id="lightbox-no-photo" class="card-fallback-svg hidden">
+                            <svg width="52" height="52" viewBox="0 0 24 24" fill="none" stroke="#8938F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                            <span id="lightbox-no-photo-title" style="font-size:0.85rem;color:#A1A1B5;font-weight:600;">Peça Bitmeow 3D</span>
+                        </div>
 
-                <button type="button" id="lightbox-next" class="lightbox-nav next" onclick="stepLightbox(1)" aria-label="Próxima foto">
-                    <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-                </button>
-            </div>
+                        <button type="button" id="lightbox-next" class="lightbox-nav next" onclick="stepLightbox(1)" aria-label="Próxima foto">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                        </button>
+                    </div>
 
-            <div class="lightbox-footer">
-                <div class="lightbox-thumbs" id="lightbox-thumbs"></div>
-                <a id="lightbox-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-card">
-                    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-                    <span>Pedir no WhatsApp</span>
-                </a>
+                    <div class="lightbox-thumbs-bar" id="lightbox-thumbs-bar">
+                        <div class="lightbox-thumbs" id="lightbox-thumbs"></div>
+                    </div>
+                </div>
+
+                <!-- Coluna Direita: Descrição Completa, Cores e Pedido -->
+                <div class="lightbox-details-panel">
+                    <div>
+                        <div class="lightbox-meta-row">
+                            <span id="lightbox-category-badge" class="badge-category">Categoria</span>
+                            <span id="lightbox-status-badge" class="badge-status status-available" style="position:static;">Pronta Entrega</span>
+                            <span id="lightbox-featured-badge" class="badge-highlight hidden">★</span>
+                        </div>
+
+                        <div style="font-size:0.74rem;text-transform:uppercase;letter-spacing:0.08em;color:var(--text-dim);font-weight:700;margin-bottom:0.35rem;">Descrição da Peça</div>
+                        <p id="lightbox-desc" class="lightbox-full-desc"></p>
+
+                        <div class="lightbox-color-box">
+                            <div class="color-selector-header">
+                                <span id="lightbox-var-label" class="color-selector-label">Cor:</span>
+                                <span id="lightbox-color-value" class="color-selector-value">Padrão</span>
+                            </div>
+                            <div class="color-dots-row" id="lightbox-color-dots"></div>
+                        </div>
+                    </div>
+
+                    <div class="lightbox-cta-row">
+                        <div>
+                            <span class="price-label">Valor</span>
+                            <span id="lightbox-price-value" class="price-value">R$ 0,00</span>
+                        </div>
+                        <a id="lightbox-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-card">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                            <span id="lightbox-wa-text">Pedir no WhatsApp</span>
+                        </a>
+                        <span id="lightbox-soldout-btn" class="btn-disabled-card hidden">Esgotado</span>
+                    </div>
+                </div>
             </div>
         </div>
     </div>
 
-    <!-- =====================================================================
-         7. MODAL DE STATUS DO CATÁLOGO
-    ====================================================================== -->
-    <div id="diag-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="diag-modal-title" onclick="if(event.target === this) closeDiagModal();">
+    <!-- Modal de Status do Catálogo -->
+    <div id="diag-modal" class="modal-backdrop" role="dialog" aria-modal="true" aria-labelledby="diag-title" onclick="if(event.target === this) closeDiagModal();">
         <div class="modal-box">
             <div class="modal-head">
-                <h3 id="diag-modal-title" style="font-weight:700;font-size:1rem;color:#FFFFFF;">Status do Catálogo Bitmeow</h3>
-                <button type="button" onclick="closeDiagModal()" style="color:var(--text-muted);font-size:1.35rem;padding:0.2rem 0.5rem;" aria-label="Fechar">&times;</button>
+                <h3 id="diag-title" style="font-weight:800;font-size:1rem;color:#FFFFFF;">Status do Catálogo</h3>
+                <button type="button" onclick="closeDiagModal()" style="color:var(--text-muted);font-size:1.5rem;padding:0.2rem 0.55rem;line-height:1;" aria-label="Fechar status">&times;</button>
             </div>
             <div class="modal-body">
-                <div class="diag-card" id="diag-content"></div>
-
-                <div style="display:flex;flex-wrap:wrap;gap:0.75rem;justify-content:flex-end;">
-                    <button type="button" onclick="previewSyncAnimation()" class="btn-icon-pill" style="border-color:var(--purple);color:#FFFFFF;">
-                        Ver Animação de Sincronização
-                    </button>
-                    <button type="button" onclick="forceRefreshCatalog(); closeDiagModal();" class="btn-primary-gold" style="padding:0.65rem 1.25rem;font-size:0.82rem;">
-                        Atualizar Catálogo Agora
-                    </button>
+                <div id="diag-content" class="diag-card"></div>
+                <div class="status-modal-actions">
+                    <button type="button" onclick="previewSyncAnimation()" class="btn-icon-pill">Ver Animação</button>
+                    <button type="button" onclick="closeDiagModal(); forceRefreshCatalog();" class="btn-primary-gold" style="padding:0.65rem 1.15rem;font-size:0.82rem;">Atualizar Agora</button>
                 </div>
             </div>
         </div>
@@ -2237,872 +2369,810 @@
          JAVASCRIPT PRINCIPAL
     ====================================================================== -->
     <script>
-        // 1. CONSTANTES PRÉ-CONFIGURADAS
-        const WHATSAPP_NUMBER = "5549988287349";
-        const INSTAGRAM_URL = "https://www.instagram.com/bitmeow3d/";
-        const SHEET_CSV_URL = "https://docs.google.com/spreadsheets/d/e/2PACX-1vTaNKGlSpZ0GZj4-sTIf54Xjw_AtMLFEqNidPxKPYq4HbHPS3EK4R9TrTkzWI6BTVVjndpdGmoIUqA7/pub?gid=0&single=true&output=csv";
-        const DEFAULT_LOGO_DRIVE_URL = "https://drive.google.com/file/d/1RRMkrj78u5e3Vv9OvB2cf0IrIgg4aNzB/view?usp=drive_link";
-
-        // Mapa completo de cores em português
-        const COLOR_MAP = {
-            'preto': '#14141A',
-            'branco': '#FFFFFF',
-            'roxo': '#8938F5',
-            'amarelo': '#F5C419',
-            'ciano': '#06B6D4',
-            'cinza': '#64748B',
-            'laranja': '#F97316',
-            'verde': '#10B981',
-            'azul': '#2563EB',
-            'vermelho': '#EF4444',
-            'dourado': '#D4AF37',
-            'prata': '#CBD5E1',
-            'amadeirado': '#A16207',
-            'rosa': '#EC4899',
-            'bege': '#D6C7B2',
-            'marrom': '#78350F',
-            'transparente': '#BAE6FD',
-            'translucido': '#BAE6FD',
-            'translúcido': '#BAE6FD'
-        };
+        const WHATSAPP_NUMBER = '5549988287349';
+        const SHEET_CSV_URL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTaNKGlSpZ0GZj4-sTIf54Xjw_AtMLFEqNidPxKPYq4HbHPS3EK4R9TrTkzWI6BTVVjndpdGmoIUqA7/pub?gid=0&single=true&output=csv';
+        const DEFAULT_LOGO_DRIVE_URL = 'https://drive.google.com/file/d/1RRMkrj78u5e3Vv9OvB2cf0IrIgg4aNzB/view?usp=drive_link';
 
         // Catálogo demonstrativo usado apenas quando a conexão falhar completamente
         const DEMO_PRODUCTS = [
             {
+                id: '101',
                 internalKey: 'item-demo-1',
                 nome: 'Suporte Controle PS5 / Xbox',
                 categoria: 'Setup & Gamer',
                 preco: 49.90,
                 descricao: 'Impresso em PLA+ de alta resistência com encaixe preciso. Ideal para organizar sua mesa gamer.',
+                variacaoLabel: 'Cor',
                 cores: ['Preto', 'Roxo', 'Branco', 'Amarelo'],
+                colorPhotoMap: {},
                 imagens: [],
                 status: 'Disponível',
-                destaque: 'Mais Vendido'
+                destaque: 'sim'
             },
             {
+                id: '102',
                 internalKey: 'item-demo-2',
                 nome: 'Organizador Modular Hexagonal',
                 categoria: 'Organizadores',
                 preco: 64.90,
                 descricao: 'Módulos encaixáveis em PLA+ para canetas, cartões SD e ferramentas de bancada.',
+                variacaoLabel: 'Cor',
                 cores: ['Preto', 'Roxo', 'Cinza', 'Amadeirado'],
+                colorPhotoMap: {},
                 imagens: [],
                 status: 'Disponível',
                 destaque: ''
             },
             {
+                id: '103',
                 internalKey: 'item-demo-3',
                 nome: 'Chaveiro Gato Pixelado Bitmeow',
                 categoria: 'Chaveiros',
                 preco: 22.90,
                 descricao: 'Impressão multicolorida em relevo com acabamento fino. Personalizável com nome ou tag NFC.',
+                variacaoLabel: 'Cor',
                 cores: ['Preto', 'Roxo', 'Amarelo', 'Ciano'],
+                colorPhotoMap: {},
                 imagens: [],
                 status: 'Sob Encomenda',
-                destaque: 'Exclusivo'
+                destaque: 'sim'
             }
         ];
 
-        // Estado da aplicação
-        let currentLogoRawUrl = DEFAULT_LOGO_DRIVE_URL;
+        // Estado global da aplicação
         let products = [];
+        let selectedCategory = 'Todos';
+        let searchQuery = '';
         let selectedColors = {};
         let carouselIndexes = {};
         let carouselPaused = {};
         let autoCarouselTimer = null;
-        let activeCategory = 'Todos';
-        let searchQuery = '';
-        let lightboxState = {
+
+        const lightboxState = {
             productKey: null,
             slideIndex: 0
         };
-        let diagState = {
-            status: 'Sincronizando...',
-            lastSync: '-',
+
+        const diagState = {
+            connected: false,
+            lastSync: 'Aguardando...',
             totalRows: 0,
-            visibleCount: 0,
-            featuredCount: 0,
-            totalPhotosCount: 0,
-            logoSource: 'Logo oficial ativa',
-            errorMessage: ''
+            details: 'Inicializando vitrine...'
         };
 
         // =====================================================================
-        // 2. SEGURANÇA & CONVERSÃO DE LINKS DE IMAGEM
+        // 1. UTILITÁRIOS, SANITIZAÇÃO & AUTO-LIMPEZA DE CACHE
         // =====================================================================
-        function withCacheBuster(url, stamp) {
-            if (!url || /^data:/i.test(url)) return url;
-            const token = stamp || `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-            const sep = url.includes('?') ? '&' : '?';
-            return `${url}${sep}_v=${encodeURIComponent(token)}`;
-        }
-
-        function performSelfCacheCleanup(isManualRefresh = false) {
-            const runStamp = `${Date.now()}_${Math.random().toString(36).slice(2, 7)}`;
-            try {
-                if (window.sessionStorage) {
-                    window.sessionStorage.clear();
-                }
-                if (window.localStorage) {
-                    const keysToRemove = [];
-                    for (let i = 0; i < window.localStorage.length; i++) {
-                        const key = window.localStorage.key(i);
-                        if (key && (/^bitmeow/i.test(key) || /catalog/i.test(key) || /cache/i.test(key))) {
-                            keysToRemove.push(key);
-                        }
-                    }
-                    keysToRemove.forEach(k => window.localStorage.removeItem(k));
-                }
-            } catch (_) {
-                // Ignora bloqueios de armazenamento em contextos restritos
-            }
-
-            if (typeof window.caches !== 'undefined' && typeof window.caches.keys === 'function') {
-                window.caches.keys().then(cacheNames => {
-                    Promise.all(cacheNames.map(name => window.caches.delete(name))).catch(() => {});
-                }).catch(() => {});
-            }
-
-            selectedColors = {};
-            carouselIndexes = {};
-            carouselPaused = {};
-            activeCategory = 'Todos';
-            searchQuery = '';
-            const searchEl = document.getElementById('search-input');
-            if (searchEl) searchEl.value = '';
-
-            applyBrandLogo(currentLogoRawUrl || DEFAULT_LOGO_DRIVE_URL, runStamp);
-            return runStamp;
-        }
-
         function escapeHTML(str) {
             if (str === null || str === undefined) return '';
-            return String(str).replace(/[&<>"']/g, char => ({
-                '&': '&amp;',
-                '<': '&lt;',
-                '>': '&gt;',
-                '"': '&quot;',
-                "'": '&#39;'
-            }[char]));
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
         }
 
-        function isSafeUrl(url) {
-            if (!url || typeof url !== 'string') return false;
-            const trimmed = url.trim();
-            return /^https:\/\//i.test(trimmed) || /^http:\/\//i.test(trimmed);
+        function normalizeText(str) {
+            return String(str || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
         }
 
+        function isFeaturedFlag(val) {
+            return normalizeText(val) === 'sim';
+        }
+
+        function formatBRL(value) {
+            const num = typeof value === 'number' ? value : parseFloat(value);
+            if (!Number.isFinite(num)) return 'Consulte';
+            return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function parsePrice(raw) {
+            if (typeof raw === 'number') return raw;
+            const cleaned = String(raw || '')
+                .replace(/R\$/gi, '')
+                .replace(/\s+/g, '')
+                .replace(/\./g, '')
+                .replace(',', '.');
+            const parsed = parseFloat(cleaned);
+            return Number.isFinite(parsed) ? parsed : 0;
+        }
+
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            if (!toast) return;
+            toast.textContent = message;
+            toast.classList.add('show');
+            clearTimeout(toast._hideTimer);
+            toast._hideTimer = setTimeout(() => {
+                toast.classList.remove('show');
+            }, 3200);
+        }
+
+        function performSelfCacheCleanup() {
+            try {
+                if (window.sessionStorage) {
+                    sessionStorage.clear();
+                }
+            } catch (_) {}
+
+            try {
+                if (window.localStorage) {
+                    const keysToRemove = [];
+                    for (let i = 0; i < localStorage.length; i++) {
+                        const k = localStorage.key(i);
+                        if (k && /bitmeow|catalog|sheets|csv/i.test(k)) {
+                            keysToRemove.push(k);
+                        }
+                    }
+                    keysToRemove.forEach(k => localStorage.removeItem(k));
+                }
+            } catch (_) {}
+
+            try {
+                if ('caches' in window && caches.keys) {
+                    caches.keys().then(names => {
+                        names.forEach(name => caches.delete(name));
+                    }).catch(() => {});
+                }
+            } catch (_) {}
+        }
+
+        // =====================================================================
+        // 2. CONVERSÃO DE IMAGENS GOOGLE DRIVE & LOGO
+        // =====================================================================
         function extractDriveFileId(url) {
-            if (!url) return null;
+            const str = String(url || '').trim();
+            if (!str) return null;
             const patterns = [
                 /\/file\/d\/([a-zA-Z0-9_-]+)/,
-                /\/d\/([a-zA-Z0-9_-]+)/,
                 /[?&]id=([a-zA-Z0-9_-]+)/,
-                /\/thumbnail\?id=([a-zA-Z0-9_-]+)/
+                /\/d\/([a-zA-Z0-9_-]+)/
             ];
-            for (const pattern of patterns) {
-                const match = url.match(pattern);
+            for (const regex of patterns) {
+                const match = str.match(regex);
                 if (match && match[1]) return match[1];
             }
             return null;
         }
 
-        function buildImageSources(rawUrl) {
-            if (!isSafeUrl(rawUrl)) return null;
-            const cleanUrl = rawUrl.trim();
-            const driveId = extractDriveFileId(cleanUrl);
+        function normalizeImageUrl(rawUrl) {
+            const trimmed = String(rawUrl || '').trim();
+            if (!trimmed) return '';
+            const driveId = extractDriveFileId(trimmed);
             if (driveId) {
+                return `https://lh3.googleusercontent.com/d/${driveId}=s1200`;
+            }
+            if (/^https:\/\//i.test(trimmed)) {
+                return trimmed;
+            }
+            return '';
+        }
+
+        function buildDriveThumbnailFallback(url) {
+            const driveId = extractDriveFileId(url);
+            if (!driveId) return '';
+            return `https://drive.google.com/thumbnail?id=${driveId}&sz=w1200`;
+        }
+
+        function applyBrandLogo(rawLogoUrl) {
+            const resolved = normalizeImageUrl(rawLogoUrl || DEFAULT_LOGO_DRIVE_URL);
+            const fallbackThumb = buildDriveThumbnailFallback(rawLogoUrl || DEFAULT_LOGO_DRIVE_URL);
+            const cacheBust = `&_v=${Date.now()}`;
+
+            const targets = [
+                { imgId: 'header-logo-img', fbId: 'header-logo-fallback' },
+                { imgId: 'hero-logo-img', fbId: 'hero-logo-fallback' }
+            ];
+
+            targets.forEach(({ imgId, fbId }) => {
+                const imgEl = document.getElementById(imgId);
+                const fbEl = document.getElementById(fbId);
+                if (!imgEl) return;
+
+                if (!resolved) {
+                    imgEl.style.display = 'none';
+                    if (fbEl) fbEl.style.display = 'flex';
+                    return;
+                }
+
+                imgEl.style.display = 'block';
+                if (fbEl) fbEl.style.display = 'none';
+
+                let triedThumb = false;
+                imgEl.onerror = () => {
+                    if (!triedThumb && fallbackThumb) {
+                        triedThumb = true;
+                        imgEl.src = fallbackThumb + cacheBust;
+                    } else {
+                        imgEl.style.display = 'none';
+                        if (fbEl) fbEl.style.display = 'flex';
+                    }
+                };
+                imgEl.src = resolved + cacheBust;
+            });
+        }
+
+        // =====================================================================
+        // 3. MAPEAMENTO DE CORES DE FILAMENTO
+        // =====================================================================
+        const COLOR_PALETTE_MAP = {
+            'preto': '#18181B',
+            'branco': '#F8FAFC',
+            'roxo': '#8938F5',
+            'violeta': '#7C3AED',
+            'lilas': '#C084FC',
+            'amarelo': '#F5C419',
+            'dourado': '#D4AF37',
+            'ouro': '#D4AF37',
+            'vermelho': '#EF4444',
+            'azul': '#2563EB',
+            'azul claro': '#38BDF8',
+            'ciano': '#06B6D4',
+            'verde': '#10B981',
+            'verde limao': '#84CC16',
+            'laranja': '#F97316',
+            'rosa': '#EC4899',
+            'pink': '#EC4899',
+            'cinza': '#71717A',
+            'prata': '#CBD5E1',
+            'marrom': '#78350F',
+            'amadeirado': '#B45309',
+            'madeira': '#B45309',
+            'bege': '#E7E5E4',
+            'transparente': '#E2E8F0',
+            'translúcido': '#E2E8F0'
+        };
+
+        function parseColorOption(rawOption) {
+            const clean = String(rawOption || '').trim();
+            if (!clean) {
+                return { label: 'Padrão', css: 'background:#8938F5;' };
+            }
+
+            // Formato explícito Nome:#HEX
+            const hexMatch = clean.match(/^(.+?)\s*:\s*(#[0-9A-Fa-f]{3,8})$/);
+            if (hexMatch) {
                 return {
-                    primary: `https://lh3.googleusercontent.com/d/${driveId}`,
-                    secondary: `https://drive.google.com/thumbnail?id=${driveId}&sz=w1000`
+                    label: hexMatch[1].trim(),
+                    css: `background:${hexMatch[2].trim()};`
                 };
             }
+
+            const norm = normalizeText(clean);
+            if (COLOR_PALETTE_MAP[norm]) {
+                return {
+                    label: clean,
+                    css: `background:${COLOR_PALETTE_MAP[norm]};`
+                };
+            }
+
+            // Procura palavra-chave de cor dentro do nome (ex: "Faixa Azul", "Faixa Dourada")
+            for (const [key, hex] of Object.entries(COLOR_PALETTE_MAP)) {
+                if (norm.includes(key)) {
+                    return {
+                        label: clean,
+                        css: `background:${hex};`
+                    };
+                }
+            }
+
             return {
-                primary: cleanUrl,
-                secondary: ''
+                label: clean,
+                css: 'background:linear-gradient(135deg, #8938F5, #F5C419);'
             };
         }
 
-        function parseImageList(rawImageField) {
-            if (!rawImageField) return [];
-            const tokens = String(rawImageField)
-                .split(/[\n\r,|;]+/)
-                .map(s => s.trim())
-                .filter(Boolean);
-
-            const parsed = [];
-            const seen = new Set();
-
-            for (const token of tokens) {
-                const sources = buildImageSources(token);
-                if (sources && !seen.has(sources.primary)) {
-                    seen.add(sources.primary);
-                    parsed.push(sources);
-                }
-            }
-            return parsed;
-        }
-
-        function handleSmartImgError(imgEl) {
-            if (!imgEl) return;
-            const step = Number(imgEl.getAttribute('data-fallback-step') || '0');
-            const secondary = imgEl.getAttribute('data-secondary-src') || '';
-
-            if (step === 0 && secondary) {
-                imgEl.setAttribute('data-fallback-step', '1');
-                imgEl.src = secondary;
-                return;
-            }
-
-            imgEl.classList.add('hidden');
-            imgEl.style.display = 'none';
-
-            if (imgEl.id === 'header-logo-img') {
-                const fb = document.getElementById('header-logo-fallback');
-                if (fb) fb.style.display = 'flex';
-                diagState.logoSource = 'Emblema SVG local';
-                return;
-            }
-
-            if (imgEl.id === 'hero-logo-img') {
-                const fb = document.getElementById('hero-logo-fallback');
-                if (fb) fb.style.display = 'flex';
-                diagState.logoSource = 'Emblema SVG local';
-                return;
-            }
-
-            if (imgEl.id === 'lightbox-img') {
-                imgEl.alt = 'Imagem indisponível';
-                return;
-            }
-
-            const parent = imgEl.parentElement;
-            if (parent && !parent.querySelector('.card-fallback-svg')) {
-                const title = escapeHTML(imgEl.getAttribute('data-item-name') || 'Peça Bitmeow 3D');
-                const fbDiv = document.createElement('div');
-                fbDiv.className = 'card-fallback-svg';
-                fbDiv.innerHTML = `
-                    <svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#8938F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                    <span style="font-size:0.75rem;color:#A1A1B5;font-weight:600;">${title}</span>
-                `;
-                parent.appendChild(fbDiv);
-            }
-        }
-
-        function applyBrandLogo(rawUrl, cacheStamp = '') {
-            const sources = buildImageSources(rawUrl) || buildImageSources(DEFAULT_LOGO_DRIVE_URL);
-            const pairs = [
-                { img: document.getElementById('header-logo-img'), fb: document.getElementById('header-logo-fallback') },
-                { img: document.getElementById('hero-logo-img'), fb: document.getElementById('hero-logo-fallback') }
-            ];
-
-            pairs.forEach(({ img, fb }) => {
-                if (!img) return;
-                img.classList.remove('hidden');
-                img.style.display = 'block';
-                if (fb) fb.style.display = 'none';
-                img.setAttribute('data-fallback-step', '0');
-                const secondaryUrl = sources.secondary ? withCacheBuster(sources.secondary, cacheStamp) : '';
-                img.setAttribute('data-secondary-src', secondaryUrl);
-                img.onerror = function() { handleSmartImgError(this); };
-                img.src = withCacheBuster(sources.primary, cacheStamp);
-            });
-        }
-
-        function sanitizeHexColor(hex) {
-            if (!hex) return null;
-            const clean = hex.trim();
-            if (/^#[0-9A-Fa-f]{3}$/.test(clean) || /^#[0-9A-Fa-f]{6}$/.test(clean)) {
-                return clean;
-            }
-            return null;
-        }
-
-        function parseColorOption(rawOption) {
-            const trimmed = String(rawOption || '').trim();
-            if (!trimmed) return null;
-
-            if (trimmed.includes(':')) {
-                const parts = trimmed.split(':');
-                const label = parts[0].trim();
-                const hex = sanitizeHexColor(parts.slice(1).join(':'));
-                if (label && hex) {
-                    return { label, hex };
-                }
-            }
-
-            const normalized = trimmed.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-            const mappedHex = COLOR_MAP[normalized] || COLOR_MAP[trimmed.toLowerCase()];
-            if (mappedHex) {
-                return { label: trimmed, hex: mappedHex };
-            }
-
-            return { label: trimmed, hex: '#8938F5' };
-        }
-
-        function parsePrice(rawPrice) {
-            if (typeof rawPrice === 'number') return isFinite(rawPrice) ? rawPrice : 0;
-            if (!rawPrice) return 0;
-            const cleaned = String(rawPrice)
-                .replace(/R\$/gi, '')
-                .replace(/\s+/g, '')
-                .replace(/\.(?=\d{3}(?:,|$))/g, '')
-                .replace(',', '.');
-            const num = parseFloat(cleaned);
-            return isFinite(num) && num >= 0 ? num : 0;
-        }
-
-        function formatBRL(value) {
-            return Number(value || 0).toLocaleString('pt-BR', {
-                style: 'currency',
-                currency: 'BRL'
-            });
-        }
-
-        function normalizeStatus(rawStatus) {
-            const clean = String(rawStatus || '').trim().toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '');
-            if (!clean || clean === 'disponivel' || clean === 'pronta entrega') {
-                return 'Disponível';
-            }
-            if (clean === 'sob encomenda' || clean === 'encomenda') {
-                return 'Sob Encomenda';
-            }
-            if (clean === 'esgotado' || clean === 'indisponivel') {
-                return 'Esgotado';
-            }
-            if (clean === 'oculto' || clean === 'ocultar' || clean === 'inativo') {
-                return 'Oculto';
-            }
-            return 'Disponível';
-        }
-
-        function isFeaturedFlag(rawFeatured) {
-            const clean = String(rawFeatured || '')
-                .trim()
-                .toLowerCase()
-                .normalize('NFD')
-                .replace(/[\u0300-\u036f]/g, '');
-            return clean === 'sim';
-        }
-
         // =====================================================================
-        // 3. PARSER CSV ROBUSTO (SUPORTA "," E ";", ASPAS E BOM UTF-8)
+        // 4. PARSER CSV ROBUSTO (SUPORTA ',' E ';', ASPAS E QUEBRAS DE LINHA)
         // =====================================================================
-        function detectDelimiter(text) {
-            const firstLine = text.split(/\r?\n/)[0] || '';
-            let commas = 0;
-            let semis = 0;
-            let inQuotes = false;
+        function parseCSV(text) {
+            const cleanText = String(text || '').replace(/^\uFEFF/, '');
+            if (!cleanText.trim()) return [];
 
-            for (let i = 0; i < firstLine.length; i++) {
-                const ch = firstLine[i];
-                if (ch === '"') {
-                    inQuotes = !inQuotes;
-                } else if (!inQuotes) {
-                    if (ch === ',') commas++;
-                    if (ch === ';') semis++;
-                }
+            // Detecta delimitador na primeira linha fora de aspas
+            let firstLine = '';
+            let inQuotesCheck = false;
+            for (let i = 0; i < cleanText.length; i++) {
+                const ch = cleanText[i];
+                if (ch === '"') inQuotesCheck = !inQuotesCheck;
+                if ((ch === '\n' || ch === '\r') && !inQuotesCheck) break;
+                firstLine += ch;
             }
-            return semis > commas ? ';' : ',';
-        }
-
-        function parseCSV(rawText) {
-            if (!rawText || typeof rawText !== 'string') return [];
-            const text = rawText.replace(/^\uFEFF/, '');
-            const delimiter = detectDelimiter(text);
+            const semiCount = (firstLine.match(/;/g) || []).length;
+            const commaCount = (firstLine.match(/,/g) || []).length;
+            const delimiter = semiCount > commaCount ? ';' : ',';
 
             const rows = [];
             let currentRow = [];
             let currentField = '';
             let inQuotes = false;
 
-            for (let i = 0; i < text.length; i++) {
-                const ch = text[i];
-                const next = text[i + 1];
+            for (let i = 0; i < cleanText.length; i++) {
+                const ch = cleanText[i];
+                const next = cleanText[i + 1];
 
-                if (inQuotes) {
-                    if (ch === '"' && next === '"') {
+                if (ch === '"') {
+                    if (inQuotes && next === '"') {
                         currentField += '"';
                         i++;
-                    } else if (ch === '"') {
-                        inQuotes = false;
                     } else {
-                        currentField += ch;
+                        inQuotes = !inQuotes;
                     }
+                } else if (ch === delimiter && !inQuotes) {
+                    currentRow.push(currentField);
+                    currentField = '';
+                } else if ((ch === '\n' || ch === '\r') && !inQuotes) {
+                    if (ch === '\r' && next === '\n') i++;
+                    currentRow.push(currentField);
+                    if (currentRow.some(cell => cell.trim() !== '')) {
+                        rows.push(currentRow);
+                    }
+                    currentRow = [];
+                    currentField = '';
                 } else {
-                    if (ch === '"') {
-                        inQuotes = true;
-                    } else if (ch === delimiter) {
-                        currentRow.push(currentField);
-                        currentField = '';
-                    } else if (ch === '\r' && next === '\n') {
-                        currentRow.push(currentField);
-                        rows.push(currentRow);
-                        currentRow = [];
-                        currentField = '';
-                        i++;
-                    } else if (ch === '\n' || ch === '\r') {
-                        currentRow.push(currentField);
-                        rows.push(currentRow);
-                        currentRow = [];
-                        currentField = '';
-                    } else {
-                        currentField += ch;
-                    }
+                    currentField += ch;
                 }
             }
 
-            if (currentField.length > 0 || currentRow.length > 0) {
+            if (currentField !== '' || currentRow.length > 0) {
                 currentRow.push(currentField);
-                rows.push(currentRow);
+                if (currentRow.some(cell => cell.trim() !== '')) {
+                    rows.push(currentRow);
+                }
             }
 
-            const nonEmptyRows = rows.filter(r => r.some(cell => String(cell || '').trim() !== ''));
-            if (nonEmptyRows.length < 2) return [];
-
-            const headers = nonEmptyRows[0].map(h =>
-                String(h || '')
-                    .trim()
-                    .toLowerCase()
-                    .normalize('NFD')
-                    .replace(/[\u0300-\u036f]/g, '')
-            );
-
-            const objects = [];
-            for (let r = 1; r < nonEmptyRows.length; r++) {
-                const rowCells = nonEmptyRows[r];
-                const item = {};
-                headers.forEach((headerName, idx) => {
-                    if (headerName) {
-                        item[headerName] = String(rowCells[idx] ?? '').trim();
-                    }
-                });
-                objects.push(item);
-            }
-            return objects;
+            return rows;
         }
 
+        // =====================================================================
+        // 5. MAPEAMENTO DAS LINHAS DA PLANILHA PARA PRODUTOS
+        // =====================================================================
         function mapRowsToProducts(rows) {
+            if (!Array.isArray(rows) || rows.length < 2) return [];
+
+            const headers = rows[0].map(h => normalizeText(h));
+            const findCol = (...candidates) => {
+                for (const cand of candidates) {
+                    const idx = headers.indexOf(normalizeText(cand));
+                    if (idx !== -1) return idx;
+                }
+                return -1;
+            };
+
+            const idxId = findCol('id', 'codigo');
+            const idxNome = findCol('nome', 'produto', 'titulo', 'peca');
+            const idxCat = findCol('categoria', 'grupo');
+            const idxPreco = findCol('preco', 'valor');
+            const idxDesc = findCol('descricao', 'detalhes');
+            const idxVar = findCol('variacao', 'detalhe_cor', 'tipo_cor');
+            const idxCores = findCol('cores', 'cor', 'filamentos');
+            const idxImg = findCol('imagem', 'imagens', 'foto', 'fotos');
+            const idxStatus = findCol('status', 'disponibilidade');
+            const idxDestaque = findCol('destaque', 'featured');
+
             const list = [];
             let customLogoFound = false;
 
-            for (let i = 0; i < rows.length; i++) {
+            for (let i = 1; i < rows.length; i++) {
                 const row = rows[i];
-                const rawId = String(row.id || '').trim();
-                const upperId = rawId.toUpperCase();
-                const nome = String(row.nome || row.titulo || row.produto || '').trim();
-                const status = normalizeStatus(row.status);
-                const rawImages = row.imagem || row.imagens || row.foto || row.fotos || row.url || '';
+                const rawId = idxId !== -1 ? String(row[idxId] || '').trim() : '';
+                const nome = idxNome !== -1 ? String(row[idxNome] || '').trim() : '';
+                const rawImgCell = idxImg !== -1 ? String(row[idxImg] || '').trim() : '';
 
-                if ((upperId === 'LOGO' || upperId === 'CONFIG_LOGO') && rawImages) {
-                    const imgs = parseImageList(rawImages);
-                    if (imgs.length > 0) {
-                        currentLogoRawUrl = imgs[0].primary;
+                // Linha especial de configuração da logo
+                if (rawId.toUpperCase() === 'LOGO' || rawId.toUpperCase() === 'CONFIG_LOGO') {
+                    if (rawImgCell) {
+                        applyBrandLogo(rawImgCell.split(/[,;|\n]+/)[0]);
                         customLogoFound = true;
-                        diagState.logoSource = 'Logo personalizada';
                     }
-                    if (status === 'Oculto' || !nome) {
-                        continue;
-                    }
-                }
-
-                if (status === 'Oculto') {
                     continue;
                 }
 
                 if (!nome) continue;
 
-                const categoria = String(row.categoria || 'Geral').trim() || 'Geral';
-                const preco = parsePrice(row.preco || row.valor || '0');
-                const descricao = String(row.descricao || row.desc || '').trim();
-                const destaque = isFeaturedFlag(row.destaque) ? 'sim' : '';
-                const imagens = parseImageList(rawImages);
+                const rawStatus = idxStatus !== -1 ? normalizeText(row[idxStatus]) : 'disponivel';
+                if (rawStatus === 'oculto' || rawStatus === 'inativo') {
+                    continue;
+                }
 
-                const rawCores = String(row.cores || row.cor || '').trim();
-                const coresList = rawCores
-                    ? rawCores.split(/[;,|]+/).map(c => c.trim()).filter(Boolean)
-                    : ['Preto', 'Roxo', 'Branco', 'Amarelo'];
+                let status = 'Disponível';
+                if (rawStatus.includes('encomenda')) status = 'Sob Encomenda';
+                else if (rawStatus.includes('esgotado') || rawStatus.includes('indisponivel')) status = 'Esgotado';
 
+                const categoria = (idxCat !== -1 && String(row[idxCat] || '').trim())
+                    ? String(row[idxCat]).trim()
+                    : 'Geral';
+
+                const preco = idxPreco !== -1 ? parsePrice(row[idxPreco]) : 0;
+                const descricao = idxDesc !== -1 ? String(row[idxDesc] || '').trim() : '';
+                const variacaoLabel = (idxVar !== -1 && String(row[idxVar] || '').trim())
+                    ? String(row[idxVar]).trim()
+                    : 'Cor';
+
+                // Processa imagens gerais da coluna 'imagem'
+                const baseImages = rawImgCell
+                    ? rawImgCell.split(/[,;|\n]+/).map(u => normalizeImageUrl(u)).filter(Boolean)
+                    : [];
+
+                // Processa cores e possíveis vínculos explícitos Cor=URL ou ordem 1:1
+                const rawCoresCell = idxCores !== -1 ? String(row[idxCores] || '').trim() : '';
+                const rawCoreTokens = rawCoresCell
+                    ? rawCoresCell.split(/[,;|\n]+/).map(c => c.trim()).filter(Boolean)
+                    : ['Padrão'];
+
+                const coresList = [];
+                const colorPhotoMap = {};
+                const finalImages = [...baseImages];
+
+                rawCoreTokens.forEach((token, cIdx) => {
+                    const eqPos = token.indexOf('=');
+                    if (eqPos !== -1) {
+                        const colorPart = token.slice(0, eqPos).trim();
+                        const linkPart = normalizeImageUrl(token.slice(eqPos + 1).trim());
+                        const parsed = parseColorOption(colorPart);
+                        coresList.push(colorPart);
+                        if (linkPart) {
+                            let slideIdx = finalImages.indexOf(linkPart);
+                            if (slideIdx === -1) {
+                                slideIdx = finalImages.length;
+                                finalImages.push(linkPart);
+                            }
+                            colorPhotoMap[parsed.label] = slideIdx;
+                        }
+                    } else {
+                        const parsed = parseColorOption(token);
+                        coresList.push(token);
+                        if (cIdx < finalImages.length) {
+                            colorPhotoMap[parsed.label] = cIdx;
+                        }
+                    }
+                });
+
+                const destaque = idxDestaque !== -1 ? String(row[idxDestaque] || '').trim() : '';
                 const internalKey = `item-${i}-${nome.toLowerCase().replace(/[^a-z0-9]+/g, '-').slice(0, 24)}`;
 
                 list.push({
+                    id: rawId || String(i + 1),
                     internalKey,
                     nome,
                     categoria,
                     preco,
                     descricao,
-                    cores: coresList,
-                    imagens,
+                    variacaoLabel,
+                    cores: coresList.length ? coresList : ['Padrão'],
+                    colorPhotoMap,
+                    imagens: finalImages,
                     status,
                     destaque
                 });
             }
 
             if (!customLogoFound) {
-                currentLogoRawUrl = DEFAULT_LOGO_DRIVE_URL;
-                diagState.logoSource = 'Logo oficial ativa';
+                applyBrandLogo(DEFAULT_LOGO_DRIVE_URL);
             }
 
             return list;
         }
 
         // =====================================================================
-        // 4. CARREGAMENTO DO CATÁLOGO
+        // 6. CARREGAMENTO DO CATÁLOGO
         // =====================================================================
         async function loadCatalog(isManualRefresh = false) {
             const loadingBox = document.getElementById('loading-box');
+            const grid = document.getElementById('products-grid');
+            const emptyBox = document.getElementById('empty-box');
+            const updatingBox = document.getElementById('updating-catalog-box');
             const fallbackAlert = document.getElementById('fallback-alert');
             const syncPill = document.getElementById('sync-status-pill');
 
-            const runStamp = performSelfCacheCleanup(isManualRefresh);
-            loadingBox.classList.remove('hidden');
-            fallbackAlert.classList.add('hidden');
+            if (loadingBox) loadingBox.classList.remove('hidden');
+            if (grid) grid.innerHTML = '';
+            if (emptyBox) emptyBox.classList.add('hidden');
+            if (updatingBox) updatingBox.classList.add('hidden');
 
             try {
-                const fetchUrl = withCacheBuster(SHEET_CSV_URL, runStamp);
-
-                const response = await fetch(fetchUrl, {
-                    cache: 'no-store',
-                    headers: {
-                        'Cache-Control': 'no-cache, no-store, must-revalidate',
-                        'Pragma': 'no-cache'
-                    }
+                const urlWithBust = `${SHEET_CSV_URL}&_v=${Date.now()}`;
+                const response = await fetch(urlWithBust, {
+                    method: 'GET',
+                    cache: 'no-store'
                 });
+
                 if (!response.ok) {
-                    throw new Error(`Falha ao carregar catálogo (HTTP ${response.status})`);
+                    throw new Error(`HTTP ${response.status}`);
                 }
 
                 const csvText = await response.text();
-                const parsedRows = parseCSV(csvText);
+                const rows = parseCSV(csvText);
+                const parsedProducts = mapRowsToProducts(rows);
 
-                if (!parsedRows || parsedRows.length === 0) {
-                    throw new Error('Catálogo sem registros disponíveis no momento.');
+                products = parsedProducts;
+                selectedColors = {};
+                carouselIndexes = {};
+                carouselPaused = {};
+
+                products.forEach(p => {
+                    const firstColor = parseColorOption(p.cores[0]).label;
+                    selectedColors[p.internalKey] = firstColor;
+                    carouselIndexes[p.internalKey] = 0;
+                    carouselPaused[p.internalKey] = false;
+                });
+
+                diagState.connected = true;
+                diagState.lastSync = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                diagState.totalRows = products.length;
+                diagState.details = products.length > 0
+                    ? 'Vitrine sincronizada com sucesso.'
+                    : 'Catálogo em atualização (nenhum item visível no momento).';
+
+                if (fallbackAlert) fallbackAlert.classList.add('hidden');
+                if (syncPill) syncPill.classList.remove('hidden');
+
+                if (isManualRefresh) {
+                    showToast('Catálogo atualizado com sucesso!');
                 }
+            } catch (err) {
+                products = [...DEMO_PRODUCTS];
+                selectedColors = {};
+                carouselIndexes = {};
+                carouselPaused = {};
 
-                const mapped = mapRowsToProducts(parsedRows);
-                applyBrandLogo(currentLogoRawUrl, runStamp);
+                products.forEach(p => {
+                    const firstColor = parseColorOption(p.cores[0]).label;
+                    selectedColors[p.internalKey] = firstColor;
+                    carouselIndexes[p.internalKey] = 0;
+                    carouselPaused[p.internalKey] = false;
+                });
 
-                products = mapped;
-                initProductStates(products);
+                diagState.connected = false;
+                diagState.lastSync = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+                diagState.totalRows = products.length;
+                diagState.details = 'Exibindo catálogo demonstrativo.';
 
-                const featuredTotal = products.filter(p => p.destaque === 'sim').length;
-                const photosTotal = products.reduce((acc, p) => acc + p.imagens.length, 0);
+                if (fallbackAlert) fallbackAlert.classList.remove('hidden');
+                if (syncPill) syncPill.classList.add('hidden');
 
-                diagState = {
-                    status: 'Atualizado',
-                    lastSync: new Date().toLocaleTimeString('pt-BR'),
-                    totalRows: parsedRows.length,
-                    visibleCount: products.length,
-                    featuredCount: featuredTotal,
-                    totalPhotosCount: photosTotal,
-                    logoSource: diagState.logoSource,
-                    errorMessage: ''
-                };
-
-                loadingBox.classList.add('hidden');
-                syncPill.classList.remove('hidden');
+                if (isManualRefresh) {
+                    showToast('Não foi possível sincronizar agora. Exibindo vitrine demonstrativa.');
+                }
+            } finally {
+                if (loadingBox) loadingBox.classList.add('hidden');
                 renderCategories();
                 renderProducts();
                 startAutoCarousel();
-
-                if (isManualRefresh) {
-                    showToast('Catálogo atualizado com sucesso.');
-                }
-            } catch (error) {
-                console.warn('Erro ao carregar catálogo:', error);
-
-                applyBrandLogo(DEFAULT_LOGO_DRIVE_URL, runStamp);
-                products = DEMO_PRODUCTS.slice();
-                initProductStates(products);
-
-                diagState = {
-                    status: 'Modo Demonstração',
-                    lastSync: new Date().toLocaleTimeString('pt-BR'),
-                    totalRows: 0,
-                    visibleCount: products.length,
-                    featuredCount: products.filter(p => p.destaque === 'sim').length,
-                    totalPhotosCount: 0,
-                    logoSource: 'Logo oficial ativa',
-                    errorMessage: error.message || 'Não foi possível sincronizar o catálogo.'
-                };
-
-                loadingBox.classList.add('hidden');
-                syncPill.classList.add('hidden');
-                fallbackAlert.classList.remove('hidden');
-                document.getElementById('fallback-title').textContent = 'Vitrine Demonstrativa:';
-                document.getElementById('fallback-text').textContent = 'Exibindo peças de exemplo enquanto a conexão é restabelecida.';
-
-                renderCategories();
-                renderProducts();
-                startAutoCarousel();
-
-                if (isManualRefresh) {
-                    showToast('Não foi possível atualizar agora. Exibindo itens de exemplo.');
-                }
             }
         }
 
-        function initProductStates(list) {
-            selectedColors = {};
-            carouselIndexes = {};
-            carouselPaused = {};
-
-            list.forEach(item => {
-                if (!selectedColors[item.internalKey] && item.cores.length > 0) {
-                    selectedColors[item.internalKey] = item.cores[0];
-                }
-                carouselIndexes[item.internalKey] = 0;
-                carouselPaused[item.internalKey] = false;
-            });
-        }
-
         function forceRefreshCatalog() {
+            performSelfCacheCleanup();
             loadCatalog(true);
         }
 
-        function previewSyncAnimation() {
-            closeDiagModal();
-            const loadingBox = document.getElementById('loading-box');
-            const grid = document.getElementById('products-grid');
-            const updatingBox = document.getElementById('updating-catalog-box');
-            const emptyBox = document.getElementById('empty-box');
-
-            grid.classList.add('hidden');
-            updatingBox.classList.add('hidden');
-            emptyBox.classList.add('hidden');
-            loadingBox.classList.remove('hidden');
-
-            document.getElementById('catalogo').scrollIntoView({ behavior: 'smooth' });
-
-            setTimeout(() => {
-                loadingBox.classList.add('hidden');
-                grid.classList.remove('hidden');
-                renderProducts();
-            }, 2200);
-        }
-
         // =====================================================================
-        // 5. FILTROS, BUSCA E RENDERIZAÇÃO DE CARDS + CARROSSEL
+        // 7. RENDERIZAÇÃO DE CATEGORIAS E CARDS DE PRODUTO
         // =====================================================================
         function renderCategories() {
             const bar = document.getElementById('category-bar');
+            if (!bar) return;
+
+            if (!products || products.length === 0) {
+                bar.innerHTML = '';
+                return;
+            }
+
+            const hasFeatured = products.some(p => isFeaturedFlag(p.destaque));
             const uniqueCats = Array.from(new Set(products.map(p => p.categoria).filter(Boolean)));
-            const hasFeatured = products.some(p => p.destaque === 'sim');
-            const cats = ['Todos', ...uniqueCats];
 
-            const catButtonsHtml = cats.map(cat => {
-                const isActive = activeCategory === cat;
-                const safeCatAttr = escapeHTML(cat);
-                return `<button type="button" onclick="selectCategory(this.dataset.cat)" data-cat="${safeCatAttr}" class="cat-pill ${isActive ? 'active' : ''}">${escapeHTML(cat)}</button>`;
-            }).join('');
+            const pills = [];
+            pills.push(`
+                <button type="button"
+                    class="cat-pill ${selectedCategory === 'Todos' ? 'active' : ''}"
+                    onclick="selectCategory('Todos')">
+                    Todos (${products.length})
+                </button>
+            `);
 
-            const featuredBtnHtml = hasFeatured
-                ? `<button type="button" onclick="selectCategory('Destaques')" class="cat-pill featured-pill ${activeCategory === 'Destaques' ? 'active' : ''}">★ Destaques</button>`
-                : '';
+            if (hasFeatured) {
+                const featCount = products.filter(p => isFeaturedFlag(p.destaque)).length;
+                pills.push(`
+                    <button type="button"
+                        class="cat-pill featured-pill ${selectedCategory === '__DESTAQUES__' ? 'active' : ''}"
+                        onclick="selectCategory('__DESTAQUES__')">
+                        ★ Destaques (${featCount})
+                    </button>
+                `);
+            }
 
-            bar.innerHTML = catButtonsHtml + featuredBtnHtml;
-        }
+            uniqueCats.forEach(cat => {
+                pills.push(`
+                    <button type="button"
+                        class="cat-pill ${selectedCategory === cat ? 'active' : ''}"
+                        onclick="selectCategory('${escapeHTML(cat)}')">
+                        ${escapeHTML(cat)}
+                    </button>
+                `);
+            });
 
-        function selectCategory(category) {
-            activeCategory = category;
-            renderCategories();
-            renderProducts();
-        }
-
-        function handleSearch(val) {
-            searchQuery = String(val || '').trim().toLowerCase();
-            renderProducts();
-        }
-
-        function resetFilters() {
-            activeCategory = 'Todos';
-            searchQuery = '';
-            const input = document.getElementById('search-input');
-            if (input) input.value = '';
-            renderCategories();
-            renderProducts();
+            bar.innerHTML = pills.join('');
         }
 
         function buildProductWhatsAppUrl(product, chosenColor) {
             const formattedPrice = formatBRL(product.preco);
             const isCustom = product.status === 'Sob Encomenda';
             const verb = isCustom ? 'encomendar' : 'pedir';
-            const msg = `Olá Bitmeow! Gostaria de ${verb} a peça *${product.nome}* na cor *${chosenColor}* (${formattedPrice}).`;
+            const varTitle = (product.variacaoLabel || 'Cor').toLowerCase();
+            const colorPhrase = varTitle === 'cor'
+                ? `na cor *${chosenColor}*`
+                : `com *${product.variacaoLabel}: ${chosenColor}*`;
+            const idPart = product.id ? ` (ID: *${product.id}*)` : '';
+            const msg = `Olá Bitmeow! Gostaria de ${verb} a peça *${product.nome}*${idPart} ${colorPhrase} — ${formattedPrice}.`;
             return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
         }
 
         function renderCarouselMedia(product) {
             const imgs = product.imagens || [];
-            const hasMultiple = imgs.length > 1;
-            const currentIdx = Math.min(carouselIndexes[product.internalKey] || 0, Math.max(0, imgs.length - 1));
-            carouselIndexes[product.internalKey] = currentIdx;
+            const total = imgs.length;
+            const currentIdx = carouselIndexes[product.internalKey] || 0;
+            const isFeatured = isFeaturedFlag(product.destaque);
+            const isSoldOut = product.status === 'Esgotado';
+            const isCustom = product.status === 'Sob Encomenda';
 
-            const statusBadgeClass =
-                product.status === 'Disponível' ? 'status-available' :
-                product.status === 'Sob Encomenda' ? 'status-custom' : 'status-soldout';
+            const statusClass = isSoldOut ? 'status-soldout' : (isCustom ? 'status-custom' : 'status-available');
+            const statusText = isSoldOut ? 'Esgotado' : (isCustom ? 'Sob Encomenda' : 'Pronta Entrega');
 
-            const statusLabel =
-                product.status === 'Disponível' ? 'Pronta Entrega' : product.status;
-
-            const featuredBadgeHtml = product.destaque === 'sim'
-                ? `<span class="badge-highlight">★</span>`
-                : '';
-
-            const counterHtml = hasMultiple
-                ? `<span class="carousel-counter" id="counter-${escapeHTML(product.internalKey)}">${currentIdx + 1}/${imgs.length}</span>`
-                : '';
-
-            const arrowsHtml = hasMultiple ? `
-                <button type="button" class="carousel-arrow prev" onclick="event.stopPropagation(); stepCarousel('${escapeHTML(product.internalKey)}', -1)" aria-label="Foto anterior">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
-                </button>
-                <button type="button" class="carousel-arrow next" onclick="event.stopPropagation(); stepCarousel('${escapeHTML(product.internalKey)}', 1)" aria-label="Próxima foto">
-                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
-                </button>
-            ` : '';
-
-            const dotsHtml = hasMultiple ? `
-                <div class="carousel-dots" id="dots-${escapeHTML(product.internalKey)}">
-                    ${imgs.map((_, idx) => `
-                        <button type="button" class="carousel-dot ${idx === currentIdx ? 'active' : ''}" onclick="event.stopPropagation(); setCarouselSlide('${escapeHTML(product.internalKey)}', ${idx})" aria-label="Ir para foto ${idx + 1}"></button>
-                    `).join('')}
-                </div>
-            ` : '';
-
-            let slidesHtml = '';
-            if (imgs.length > 0) {
-                slidesHtml = imgs.map((srcObj, idx) => `
-                    <div class="carousel-slide" onclick="openLightbox('${escapeHTML(product.internalKey)}', ${idx})">
-                        <img
-                            src="${escapeHTML(srcObj.primary)}"
-                            data-secondary-src="${escapeHTML(srcObj.secondary || '')}"
-                            data-fallback-step="0"
-                            data-item-name="${escapeHTML(product.nome)}"
-                            alt="${escapeHTML(product.nome)} - Foto ${idx + 1}"
-                            loading="lazy"
-                            onerror="handleSmartImgError(this)"
-                        >
-                    </div>
-                `).join('');
-            } else {
-                slidesHtml = `
-                    <div class="carousel-slide" style="cursor:default;">
+            let mediaInner = '';
+            if (total === 0) {
+                mediaInner = `
+                    <div class="carousel-slide" onclick="openLightbox('${escapeHTML(product.internalKey)}', 0)">
                         <div class="card-fallback-svg">
                             <svg width="46" height="46" viewBox="0 0 24 24" fill="none" stroke="#8938F5" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
-                            <span style="font-size:0.75rem;color:#A1A1B5;font-weight:600;">${escapeHTML(product.nome)}</span>
+                            <span style="font-size:0.78rem;color:#A1A1B5;font-weight:600;">${escapeHTML(product.nome)}</span>
                         </div>
+                    </div>
+                `;
+            } else {
+                const slidesHtml = imgs.map((url, idx) => {
+                    const thumbFb = buildDriveThumbnailFallback(url);
+                    const onErrorAttr = thumbFb
+                        ? `onerror="if(!this.dataset.tried){this.dataset.tried='1';this.src='${escapeHTML(thumbFb)}';}"`
+                        : '';
+                    return `
+                        <div class="carousel-slide" onclick="openLightbox('${escapeHTML(product.internalKey)}', ${idx})">
+                            <img src="${escapeHTML(url)}" alt="${escapeHTML(product.nome)} - Foto ${idx + 1}" loading="lazy" ${onErrorAttr}>
+                        </div>
+                    `;
+                }).join('');
+
+                mediaInner = `
+                    <div class="carousel-track" id="track-${escapeHTML(product.internalKey)}" style="transform:translateX(-${currentIdx * 100}%);">
+                        ${slidesHtml}
                     </div>
                 `;
             }
 
-            const zoomBadgeHtml = imgs.length > 0 ? `
-                <span class="zoom-hint-badge" title="Ampliar foto">
-                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
-                </span>
+            const multiControls = total > 1 ? `
+                <span class="carousel-counter" id="counter-${escapeHTML(product.internalKey)}">${currentIdx + 1}/${total}</span>
+                <button type="button" class="carousel-arrow prev" aria-label="Foto anterior" onclick="event.stopPropagation(); stepCarousel('${escapeHTML(product.internalKey)}', -1)">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>
+                </button>
+                <button type="button" class="carousel-arrow next" aria-label="Próxima foto" onclick="event.stopPropagation(); stepCarousel('${escapeHTML(product.internalKey)}', 1)">
+                    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>
+                </button>
+                <div class="carousel-dots" id="dots-${escapeHTML(product.internalKey)}">
+                    ${imgs.map((_, idx) => `
+                        <button type="button" class="carousel-dot ${idx === currentIdx ? 'active' : ''}" aria-label="Ir para foto ${idx + 1}" onclick="event.stopPropagation(); setCarouselSlide('${escapeHTML(product.internalKey)}', ${idx}, true)"></button>
+                    `).join('')}
+                </div>
             ` : '';
 
             return `
-                <div class="card-media" data-media-key="${escapeHTML(product.internalKey)}" onmouseenter="setCarouselPause('${escapeHTML(product.internalKey)}', true)" onmouseleave="setCarouselPause('${escapeHTML(product.internalKey)}', false)">
-                    <div class="carousel-track" id="track-${escapeHTML(product.internalKey)}" style="transform: translateX(-${currentIdx * 100}%);">
-                        ${slidesHtml}
-                    </div>
+                <div class="card-media"
+                    data-media-key="${escapeHTML(product.internalKey)}"
+                    onmouseenter="setCarouselPause('${escapeHTML(product.internalKey)}', true)"
+                    onmouseleave="setCarouselPause('${escapeHTML(product.internalKey)}', false)">
+
                     <div class="badge-top-left">
                         <span class="badge-category">${escapeHTML(product.categoria)}</span>
-                        ${featuredBadgeHtml}
+                        ${isFeatured ? '<span class="badge-highlight" title="Item em destaque">★</span>' : ''}
                     </div>
-                    ${counterHtml}
-                    <span class="badge-status ${statusBadgeClass} ${hasMultiple ? 'has-dots' : ''}">${escapeHTML(statusLabel)}</span>
-                    ${zoomBadgeHtml}
-                    ${arrowsHtml}
-                    ${dotsHtml}
+
+                    <span class="badge-status ${statusClass} ${total > 1 ? 'has-dots' : ''}">${statusText}</span>
+
+                    ${multiControls}
+                    ${mediaInner}
+
+                    <span class="zoom-hint-badge" aria-hidden="true">
+                        <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>
+                    </span>
                 </div>
             `;
         }
 
         function renderProducts() {
             const grid = document.getElementById('products-grid');
-            const updatingBox = document.getElementById('updating-catalog-box');
             const emptyBox = document.getElementById('empty-box');
+            const updatingBox = document.getElementById('updating-catalog-box');
+            if (!grid) return;
 
-            if (products.length === 0) {
+            if (!products || products.length === 0) {
                 grid.innerHTML = '';
-                grid.classList.add('hidden');
-                emptyBox.classList.add('hidden');
-                updatingBox.classList.remove('hidden');
+                if (emptyBox) emptyBox.classList.add('hidden');
+                if (updatingBox) updatingBox.classList.remove('hidden');
                 return;
             }
 
-            updatingBox.classList.add('hidden');
+            if (updatingBox) updatingBox.classList.add('hidden');
 
+            const queryNorm = normalizeText(searchQuery);
             const filtered = products.filter(p => {
-                const matchesCat =
-                    activeCategory === 'Todos' ||
-                    (activeCategory === 'Destaques' && p.destaque === 'sim') ||
-                    p.categoria === activeCategory;
-                const matchesSearch =
-                    !searchQuery ||
-                    p.nome.toLowerCase().includes(searchQuery) ||
-                    p.descricao.toLowerCase().includes(searchQuery) ||
-                    p.categoria.toLowerCase().includes(searchQuery);
-                return matchesCat && matchesSearch;
+                if (selectedCategory === '__DESTAQUES__' && !isFeaturedFlag(p.destaque)) {
+                    return false;
+                }
+                if (selectedCategory !== 'Todos' && selectedCategory !== '__DESTAQUES__' && p.categoria !== selectedCategory) {
+                    return false;
+                }
+                if (queryNorm) {
+                    const hay = normalizeText(`${p.nome} ${p.descricao} ${p.categoria}`);
+                    if (!hay.includes(queryNorm)) return false;
+                }
+                return true;
             });
 
             if (filtered.length === 0) {
                 grid.innerHTML = '';
-                grid.classList.add('hidden');
-                emptyBox.classList.remove('hidden');
+                if (emptyBox) emptyBox.classList.remove('hidden');
                 return;
             }
 
-            emptyBox.classList.add('hidden');
-            grid.classList.remove('hidden');
+            if (emptyBox) emptyBox.classList.add('hidden');
 
             grid.innerHTML = filtered.map(product => {
                 const isSoldOut = product.status === 'Esgotado';
-                const isFeatured = product.destaque === 'sim' && !isSoldOut;
-                const chosenColor = selectedColors[product.internalKey] || product.cores[0] || 'Padrão';
-                const waUrl = buildProductWhatsAppUrl(product, chosenColor);
-                const btnText = product.status === 'Sob Encomenda' ? 'Encomendar' : 'Pedir';
+                const isCustom = product.status === 'Sob Encomenda';
+                const isFeatured = isFeaturedFlag(product.destaque);
+                const chosenColor = selectedColors[product.internalKey] || parseColorOption(product.cores[0]).label;
+                const waHref = buildProductWhatsAppUrl(product, chosenColor);
 
-                const colorDotsHtml = product.cores.map(colorName => {
-                    const parsed = parseColorOption(colorName);
+                const colorDotsHtml = product.cores.map(c => {
+                    const parsed = parseColorOption(c);
                     const isSelected = parsed.label === chosenColor;
-                    const safeKeyAttr = escapeHTML(product.internalKey);
-                    const safeLabelAttr = escapeHTML(parsed.label);
-                    return `
-                        <button
-                            type="button"
-                            data-key="${safeKeyAttr}"
-                            data-color="${safeLabelAttr}"
-                            onclick="selectColor(this.dataset.key, this.dataset.color)"
-                            title="${safeLabelAttr}"
-                            aria-label="Selecionar cor ${safeLabelAttr}"
-                            class="color-dot ${isSelected ? 'selected' : ''}"
-                            style="background-color:${escapeHTML(parsed.hex)};"
-                        ></button>
-                    `;
+                    return `<button type="button"
+                        class="color-dot ${isSelected ? 'selected' : ''}"
+                        data-color="${escapeHTML(parsed.label)}"
+                        style="${escapeHTML(parsed.css)}"
+                        title="${escapeHTML(parsed.label)}"
+                        aria-label="Selecionar ${escapeHTML(product.variacaoLabel || 'cor')} ${escapeHTML(parsed.label)}"
+                        onclick="selectColor('${escapeHTML(product.internalKey)}', '${escapeHTML(parsed.label)}')">
+                    </button>`;
                 }).join('');
 
-                const actionHtml = isSoldOut
+                const actionButtonHtml = isSoldOut
                     ? `<span class="btn-disabled-card">Esgotado</span>`
-                    : `<a id="wa-btn-${escapeHTML(product.internalKey)}" href="${escapeHTML(waUrl)}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-card">
+                    : `<a id="wa-btn-${escapeHTML(product.internalKey)}" href="${escapeHTML(waHref)}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-card">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-                        <span>${btnText}</span>
-                       </a>`;
+                        <span>${isCustom ? 'Encomendar' : 'Pedir'}</span>
+                    </a>`;
 
                 return `
-                    <article id="card-${escapeHTML(product.internalKey)}" class="product-card ${isSoldOut ? 'sold-out' : ''} ${isFeatured ? 'is-featured' : ''}">
+                    <article id="card-${escapeHTML(product.internalKey)}" class="product-card ${isFeatured ? 'is-featured' : ''} ${isSoldOut ? 'sold-out' : ''}">
                         <div>
                             ${renderCarouselMedia(product)}
 
                             <div class="card-body">
-                                <h3 class="card-title">${escapeHTML(product.nome)}</h3>
+                                <h3 class="card-title" style="cursor:pointer;" onclick="openLightbox('${escapeHTML(product.internalKey)}', carouselIndexes['${escapeHTML(product.internalKey)}'] || 0)">${escapeHTML(product.nome)}</h3>
                                 <p class="card-desc">${escapeHTML(product.descricao || 'Peça impressa em 3D com acabamento de alta precisão.')}</p>
+                                <button type="button" class="btn-read-more" onclick="openLightbox('${escapeHTML(product.internalKey)}', carouselIndexes['${escapeHTML(product.internalKey)}'] || 0)">
+                                    <span>Mais...</span>
+                                </button>
 
                                 <div>
                                     <div class="color-selector-header">
-                                        <span class="color-selector-label">Cor:</span>
-                                        <span id="color-label-${escapeHTML(product.internalKey)}" class="color-selector-value">${escapeHTML(chosenColor)}</span>
+                                        <span class="color-selector-label">${escapeHTML(product.variacaoLabel || 'Cor')}:</span>
+                                        <span class="color-selector-value" id="color-label-${escapeHTML(product.internalKey)}">${escapeHTML(chosenColor)}</span>
                                     </div>
                                     <div class="color-dots-row">
                                         ${colorDotsHtml}
@@ -3114,9 +3184,9 @@
                         <div class="card-footer">
                             <div>
                                 <span class="price-label">Valor</span>
-                                <span class="price-value">${formatBRL(product.preco)}</span>
+                                <span class="price-value">${escapeHTML(formatBRL(product.preco))}</span>
                             </div>
-                            ${actionHtml}
+                            ${actionButtonHtml}
                         </div>
                     </article>
                 `;
@@ -3126,38 +3196,79 @@
         }
 
         // =====================================================================
-        // 6. CONTROLE DO CARROSSEL AUTOMÁTICO & SWIPE
+        // 8. SELEÇÃO DE COR, CARROSSEL E CHECKOUT WHATSAPP
         // =====================================================================
-        function setCarouselSlide(productKey, targetIndex) {
+        function selectColor(productKey, colorLabel, syncSlide = true) {
+            selectedColors[productKey] = colorLabel;
+
+            const labelEl = document.getElementById(`color-label-${productKey}`);
+            if (labelEl) labelEl.textContent = colorLabel;
+
+            const cardEl = document.getElementById(`card-${productKey}`);
+            if (cardEl) {
+                const dots = cardEl.querySelectorAll('.color-dot');
+                dots.forEach(dot => {
+                    dot.classList.toggle('selected', dot.getAttribute('data-color') === colorLabel);
+                });
+            }
+
+            const product = products.find(p => p.internalKey === productKey);
+            const waBtn = document.getElementById(`wa-btn-${productKey}`);
+            if (product && waBtn) {
+                waBtn.href = buildProductWhatsAppUrl(product, colorLabel);
+            }
+
+            // Muda o carrossel para a foto correspondente à cor selecionada e pausa o giro automático
+            if (syncSlide && product && product.colorPhotoMap && typeof product.colorPhotoMap[colorLabel] === 'number') {
+                setCarouselPause(productKey, true);
+                setCarouselSlide(productKey, product.colorPhotoMap[colorLabel], false);
+                if (isLightboxOpen() && lightboxState.productKey === productKey) {
+                    lightboxState.slideIndex = product.colorPhotoMap[colorLabel];
+                }
+            }
+
+            if (isLightboxOpen() && lightboxState.productKey === productKey) {
+                updateLightboxView();
+            }
+        }
+
+        function setCarouselSlide(productKey, newIndex, syncColor = false) {
             const product = products.find(p => p.internalKey === productKey);
             if (!product || !product.imagens || product.imagens.length === 0) return;
 
             const total = product.imagens.length;
-            const idx = ((targetIndex % total) + total) % total;
-            carouselIndexes[productKey] = idx;
+            const normalized = ((newIndex % total) + total) % total;
+            carouselIndexes[productKey] = normalized;
 
             const track = document.getElementById(`track-${productKey}`);
             if (track) {
-                track.style.transform = `translateX(-${idx * 100}%)`;
+                track.style.transform = `translateX(-${normalized * 100}%)`;
             }
 
             const counter = document.getElementById(`counter-${productKey}`);
             if (counter) {
-                counter.textContent = `${idx + 1}/${total}`;
+                counter.textContent = `${normalized + 1}/${total}`;
             }
 
             const dotsWrap = document.getElementById(`dots-${productKey}`);
             if (dotsWrap) {
-                const dotEls = dotsWrap.querySelectorAll('.carousel-dot');
-                dotEls.forEach((dot, dIdx) => {
-                    dot.classList.toggle('active', dIdx === idx);
+                const dots = dotsWrap.querySelectorAll('.carousel-dot');
+                dots.forEach((dot, idx) => {
+                    dot.classList.toggle('active', idx === normalized);
                 });
+            }
+
+            if (syncColor && product.colorPhotoMap) {
+                const matchedEntry = Object.entries(product.colorPhotoMap).find(([, slideIdx]) => slideIdx === normalized);
+                if (matchedEntry) {
+                    selectColor(productKey, matchedEntry[0], false);
+                }
             }
         }
 
         function stepCarousel(productKey, delta) {
             const current = carouselIndexes[productKey] || 0;
-            setCarouselSlide(productKey, current + delta);
+            setCarouselSlide(productKey, current + delta, true);
         }
 
         function setCarouselPause(productKey, paused) {
@@ -3212,229 +3323,356 @@
             });
         }
 
-        // =====================================================================
-        // 7. MODAL LIGHTBOX EM TELA CHEIA
-        // =====================================================================
-        function isLightboxOpen() {
-            const modal = document.getElementById('lightbox-modal');
-            return modal && modal.classList.contains('open');
-        }
-
-        function openLightbox(productKey, startIndex = 0) {
-            const product = products.find(p => p.internalKey === productKey);
-            if (!product || !product.imagens || product.imagens.length === 0) return;
-
-            lightboxState.productKey = productKey;
-            lightboxState.slideIndex = Math.min(Math.max(0, startIndex), product.imagens.length - 1);
-
-            const modal = document.getElementById('lightbox-modal');
-            modal.classList.add('open');
-            updateLightboxView();
-        }
-
-        function closeLightbox() {
-            const modal = document.getElementById('lightbox-modal');
-            modal.classList.remove('open');
-            lightboxState.productKey = null;
-        }
-
-        function stepLightbox(delta) {
-            const product = products.find(p => p.internalKey === lightboxState.productKey);
-            if (!product || !product.imagens || product.imagens.length === 0) return;
-
-            const total = product.imagens.length;
-            lightboxState.slideIndex = ((lightboxState.slideIndex + delta) % total + total) % total;
-            setCarouselSlide(product.internalKey, lightboxState.slideIndex);
-            updateLightboxView();
-        }
-
-        function updateLightboxView() {
-            const product = products.find(p => p.internalKey === lightboxState.productKey);
-            if (!product || !product.imagens || product.imagens.length === 0) return;
-
-            const imgs = product.imagens;
-            const idx = lightboxState.slideIndex;
-            const currentImgObj = imgs[idx];
-
-            document.getElementById('lightbox-title').textContent = product.nome;
-            document.getElementById('lightbox-subtitle').textContent = `${idx + 1} / ${imgs.length} • ${formatBRL(product.preco)}`;
-
-            const imgEl = document.getElementById('lightbox-img');
-            imgEl.setAttribute('data-fallback-step', '0');
-            imgEl.setAttribute('data-secondary-src', currentImgObj.secondary || '');
-            imgEl.setAttribute('data-item-name', product.nome);
-            imgEl.alt = `${product.nome} - Foto ${idx + 1}`;
-            imgEl.src = currentImgObj.primary;
-
-            const prevBtn = document.getElementById('lightbox-prev');
-            const nextBtn = document.getElementById('lightbox-next');
-            const showNav = imgs.length > 1;
-            prevBtn.style.display = showNav ? 'flex' : 'none';
-            nextBtn.style.display = showNav ? 'flex' : 'none';
-
-            const thumbsWrap = document.getElementById('lightbox-thumbs');
-            thumbsWrap.innerHTML = imgs.map((item, tIdx) => `
-                <button type="button" class="lightbox-thumb ${tIdx === idx ? 'active' : ''}" onclick="lightboxState.slideIndex = ${tIdx}; setCarouselSlide('${escapeHTML(product.internalKey)}', ${tIdx}); updateLightboxView();" aria-label="Ver foto ${tIdx + 1}">
-                    <img src="${escapeHTML(item.primary)}" alt="Miniatura ${tIdx + 1}">
-                </button>
-            `).join('');
-
-            const chosenColor = selectedColors[product.internalKey] || product.cores[0] || 'Padrão';
-            const waBtn = document.getElementById('lightbox-wa-btn');
-            if (product.status === 'Esgotado') {
-                waBtn.style.display = 'none';
-            } else {
-                waBtn.style.display = 'inline-flex';
-                waBtn.href = buildProductWhatsAppUrl(product, chosenColor);
-            }
-        }
-
-        // =====================================================================
-        // 8. SELEÇÃO DE COR E CHECKOUT WHATSAPP
-        // =====================================================================
-        function selectColor(productKey, colorLabel) {
-            selectedColors[productKey] = colorLabel;
-
-            const labelEl = document.getElementById(`color-label-${productKey}`);
-            if (labelEl) labelEl.textContent = colorLabel;
-
-            const cardEl = document.getElementById(`card-${productKey}`);
-            if (cardEl) {
-                const dots = cardEl.querySelectorAll('.color-dot');
-                dots.forEach(dot => {
-                    dot.classList.toggle('selected', dot.getAttribute('data-color') === colorLabel);
-                });
-            }
-
-            const product = products.find(p => p.internalKey === productKey);
-            const waBtn = document.getElementById(`wa-btn-${productKey}`);
-            if (product && waBtn) {
-                waBtn.href = buildProductWhatsAppUrl(product, colorLabel);
-            }
-        }
-
         function openGeneralWhatsApp() {
             const msg = 'Olá Bitmeow! Vim pelo catálogo e gostaria de tirar uma dúvida sobre impressão 3D.';
             window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
         }
 
-        function submitStlOrder(event) {
-            event.preventDefault();
-            const linkVal = document.getElementById('stl-link').value.trim();
-            const colorVal = document.getElementById('stl-color').value.trim();
-            const materialVal = document.getElementById('stl-material').value.trim();
-            const notesVal = document.getElementById('stl-notes').value.trim();
+        // =====================================================================
+        // 9. MODAL DE DETALHES DO PRODUTO (GALERIA + DESCRIÇÃO COMPLETA)
+        // =====================================================================
+        function isLightboxOpen() {
+            const modal = document.getElementById('lightbox-modal');
+            return Boolean(modal && modal.classList.contains('open'));
+        }
 
-            if (!linkVal || !colorVal) {
-                showToast('Preencha o link/descrição da peça e a cor desejada.');
-                return;
+        function openLightbox(productKey, startIndex = 0) {
+            const product = products.find(p => p.internalKey === productKey);
+            if (!product) return;
+
+            lightboxState.productKey = productKey;
+            lightboxState.slideIndex = startIndex || 0;
+
+            updateLightboxView();
+
+            const modal = document.getElementById('lightbox-modal');
+            if (modal) {
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            if (modal) {
+                modal.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+            lightboxState.productKey = null;
+        }
+
+        function stepLightbox(delta) {
+            const product = products.find(p => p.internalKey === lightboxState.productKey);
+            if (!product || !product.imagens || product.imagens.length <= 1) return;
+
+            const total = product.imagens.length;
+            lightboxState.slideIndex = (((lightboxState.slideIndex + delta) % total) + total) % total;
+
+            if (product.colorPhotoMap) {
+                const matchedEntry = Object.entries(product.colorPhotoMap).find(([, slideIdx]) => slideIdx === lightboxState.slideIndex);
+                if (matchedEntry) {
+                    selectColor(product.internalKey, matchedEntry[0], false);
+                    return;
+                }
             }
 
-            const lines = [
-                'Olá Bitmeow! Gostaria de um orçamento de impressão 3D sob encomenda:',
-                `• *Modelo / Descrição:* ${linkVal}`,
-                `• *Cor:* ${colorVal}`,
-                `• *Material:* ${materialVal}`
-            ];
-            if (notesVal) {
-                lines.push(`• *Observações:* ${notesVal}`);
+            updateLightboxView();
+        }
+
+        function selectLightboxSlide(index) {
+            const product = products.find(p => p.internalKey === lightboxState.productKey);
+            if (!product || !product.imagens || product.imagens.length === 0) return;
+
+            lightboxState.slideIndex = Math.max(0, Math.min(index, product.imagens.length - 1));
+
+            if (product.colorPhotoMap) {
+                const matchedEntry = Object.entries(product.colorPhotoMap).find(([, slideIdx]) => slideIdx === lightboxState.slideIndex);
+                if (matchedEntry) {
+                    selectColor(product.internalKey, matchedEntry[0], false);
+                    return;
+                }
             }
 
-            const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(lines.join('\n'))}`;
-            window.open(url, '_blank', 'noopener,noreferrer');
+            updateLightboxView();
         }
 
-        // =====================================================================
-        // 9. NAVEGAÇÃO MOBILE, MODAL DE STATUS E TOAST
-        // =====================================================================
-        function toggleMobileMenu() {
-            const drawer = document.getElementById('mobile-drawer');
-            drawer.classList.toggle('open');
+        function updateLightboxView() {
+            const product = products.find(p => p.internalKey === lightboxState.productKey);
+            if (!product) return;
+
+            const imgs = product.imagens || [];
+            const total = imgs.length;
+            const currentIdx = total > 0 ? Math.min(lightboxState.slideIndex, total - 1) : 0;
+            const chosenColor = selectedColors[product.internalKey] || parseColorOption(product.cores[0]).label;
+
+            const titleEl = document.getElementById('lightbox-title');
+            const subEl = document.getElementById('lightbox-subtitle');
+            const imgEl = document.getElementById('lightbox-img');
+            const noPhotoEl = document.getElementById('lightbox-no-photo');
+            const noPhotoTitleEl = document.getElementById('lightbox-no-photo-title');
+            const prevBtn = document.getElementById('lightbox-prev');
+            const nextBtn = document.getElementById('lightbox-next');
+            const thumbsWrap = document.getElementById('lightbox-thumbs');
+            const catBadge = document.getElementById('lightbox-category-badge');
+            const statusBadge = document.getElementById('lightbox-status-badge');
+            const featBadge = document.getElementById('lightbox-featured-badge');
+            const descEl = document.getElementById('lightbox-desc');
+            const varLabelEl = document.getElementById('lightbox-var-label');
+            const colorValEl = document.getElementById('lightbox-color-value');
+            const colorDotsEl = document.getElementById('lightbox-color-dots');
+            const priceEl = document.getElementById('lightbox-price-value');
+            const waBtn = document.getElementById('lightbox-wa-btn');
+            const waText = document.getElementById('lightbox-wa-text');
+            const soldoutBtn = document.getElementById('lightbox-soldout-btn');
+
+            if (titleEl) titleEl.textContent = product.nome;
+            if (subEl) subEl.textContent = total > 0 ? `Foto ${currentIdx + 1} de ${total}` : 'Detalhes da peça';
+            if (catBadge) catBadge.textContent = product.categoria;
+
+            const isSoldOut = product.status === 'Esgotado';
+            const isCustom = product.status === 'Sob Encomenda';
+            const isFeatured = isFeaturedFlag(product.destaque);
+
+            if (statusBadge) {
+                statusBadge.className = 'badge-status ' + (isSoldOut ? 'status-soldout' : (isCustom ? 'status-custom' : 'status-available'));
+                statusBadge.style.position = 'static';
+                statusBadge.textContent = isSoldOut ? 'Esgotado' : (isCustom ? 'Sob Encomenda' : 'Pronta Entrega');
+            }
+
+            if (featBadge) {
+                featBadge.classList.toggle('hidden', !isFeatured);
+                featBadge.textContent = '★';
+            }
+
+            if (descEl) {
+                descEl.textContent = product.descricao || 'Peça impressa em 3D com acabamento de alta precisão.';
+            }
+
+            if (varLabelEl) {
+                varLabelEl.textContent = `${product.variacaoLabel || 'Cor'}:`;
+            }
+
+            if (colorValEl) {
+                colorValEl.textContent = chosenColor;
+            }
+
+            if (colorDotsEl) {
+                colorDotsEl.innerHTML = product.cores.map(c => {
+                    const parsed = parseColorOption(c);
+                    const isSelected = parsed.label === chosenColor;
+                    return `<button type="button"
+                        class="color-dot ${isSelected ? 'selected' : ''}"
+                        style="${escapeHTML(parsed.css)}"
+                        title="${escapeHTML(parsed.label)}"
+                        aria-label="Selecionar ${escapeHTML(product.variacaoLabel || 'cor')} ${escapeHTML(parsed.label)}"
+                        onclick="selectColor('${escapeHTML(product.internalKey)}', '${escapeHTML(parsed.label)}')">
+                    </button>`;
+                }).join('');
+            }
+
+            if (priceEl) {
+                priceEl.textContent = formatBRL(product.preco);
+            }
+
+            if (waBtn && soldoutBtn) {
+                if (isSoldOut) {
+                    waBtn.classList.add('hidden');
+                    soldoutBtn.classList.remove('hidden');
+                } else {
+                    soldoutBtn.classList.add('hidden');
+                    waBtn.classList.remove('hidden');
+                    waBtn.href = buildProductWhatsAppUrl(product, chosenColor);
+                    if (waText) {
+                        waText.textContent = isCustom ? 'Encomendar no WhatsApp' : 'Pedir no WhatsApp';
+                    }
+                }
+            }
+
+            if (total > 0 && imgEl) {
+                imgEl.classList.remove('hidden');
+                if (noPhotoEl) noPhotoEl.classList.add('hidden');
+                imgEl.src = imgs[currentIdx];
+                imgEl.alt = `${product.nome} - Foto ${currentIdx + 1}`;
+                imgEl.onerror = () => {
+                    const fallbackUrl = buildDriveThumbnailFallback(imgs[currentIdx]);
+                    if (fallbackUrl && imgEl.src !== fallbackUrl) {
+                        imgEl.src = fallbackUrl;
+                    }
+                };
+            } else {
+                if (imgEl) imgEl.classList.add('hidden');
+                if (noPhotoEl) noPhotoEl.classList.remove('hidden');
+                if (noPhotoTitleEl) noPhotoTitleEl.textContent = product.nome;
+            }
+
+            if (prevBtn) prevBtn.classList.toggle('hidden', total <= 1);
+            if (nextBtn) nextBtn.classList.toggle('hidden', total <= 1);
+
+            if (thumbsWrap) {
+                if (total <= 1) {
+                    thumbsWrap.innerHTML = '';
+                } else {
+                    thumbsWrap.innerHTML = imgs.map((url, idx) => `
+                        <button type="button" class="lightbox-thumb ${idx === currentIdx ? 'active' : ''}" onclick="selectLightboxSlide(${idx})" aria-label="Ver foto ${idx + 1}">
+                            <img src="${escapeHTML(url)}" alt="Miniatura ${idx + 1}">
+                        </button>
+                    `).join('');
+                }
+            }
         }
 
-        function openDiagModal() {
-            const content = document.getElementById('diag-content');
-            const isOk = diagState.status === 'Atualizado';
-            const statusColor = isOk ? '#34D399' : '#F5C419';
+        function attachLightboxGestures() {
+            const stage = document.getElementById('lightbox-stage');
+            if (!stage) return;
 
-            content.innerHTML = `
-                <div class="diag-row">
-                    <span style="color:var(--text-muted);">Status</span>
-                    <strong style="color:${statusColor};">${escapeHTML(diagState.status)}</strong>
-                </div>
-                <div class="diag-row">
-                    <span style="color:var(--text-muted);">Última Sincronização</span>
-                    <span style="font-family:var(--font-mono);color:#FFFFFF;">${escapeHTML(diagState.lastSync)}</span>
-                </div>
-                <div class="diag-row">
-                    <span style="color:var(--text-muted);">Peças Exibidas</span>
-                    <span style="font-family:var(--font-mono);color:#FFFFFF;">${diagState.visibleCount} (${diagState.featuredCount} em destaque)</span>
-                </div>
-                <div class="diag-row">
-                    <span style="color:var(--text-muted);">Fotos Carregadas</span>
-                    <span style="font-family:var(--font-mono);color:var(--gold);">${diagState.totalPhotosCount}</span>
-                </div>
-                <div class="diag-row">
-                    <span style="color:var(--text-muted);">Identidade Visual</span>
-                    <span style="color:#FFFFFF;">${escapeHTML(diagState.logoSource)}</span>
-                </div>
-                ${diagState.errorMessage ? `
-                <div class="diag-row">
-                    <span style="color:#F87171;">Aviso</span>
-                    <span style="color:#F87171;text-align:right;">${escapeHTML(diagState.errorMessage)}</span>
-                </div>` : ''}
-            `;
-
-            document.getElementById('diag-modal').classList.add('open');
-        }
-
-        function closeDiagModal() {
-            document.getElementById('diag-modal').classList.remove('open');
-        }
-
-        function showToast(message) {
-            const toast = document.getElementById('toast');
-            toast.textContent = message;
-            toast.classList.add('show');
-            clearTimeout(showToast._timer);
-            showToast._timer = setTimeout(() => {
-                toast.classList.remove('show');
-            }, 3200);
-        }
-
-        document.addEventListener('DOMContentLoaded', () => {
-            document.getElementById('footer-year').textContent = new Date().getFullYear();
-            applyBrandLogo(DEFAULT_LOGO_DRIVE_URL);
-
-            const lbStage = document.getElementById('lightbox-stage');
-            let lbStartX = 0;
-            lbStage.addEventListener('touchstart', (e) => {
+            let startX = 0;
+            stage.addEventListener('touchstart', (e) => {
                 if (e.touches && e.touches.length > 0) {
-                    lbStartX = e.touches[0].clientX;
+                    startX = e.touches[0].clientX;
                 }
             }, { passive: true });
-            lbStage.addEventListener('touchend', (e) => {
-                if (e.changedTouches && e.changedTouches.length > 0) {
-                    const diff = e.changedTouches[0].clientX - lbStartX;
-                    if (Math.abs(diff) > 40) {
-                        stepLightbox(diff < 0 ? 1 : -1);
-                    }
+
+            stage.addEventListener('touchend', (e) => {
+                if (!e.changedTouches || e.changedTouches.length === 0) return;
+                const diffX = e.changedTouches[0].clientX - startX;
+                if (Math.abs(diffX) > 40) {
+                    stepLightbox(diffX < 0 ? 1 : -1);
                 }
             }, { passive: true });
 
             document.addEventListener('keydown', (e) => {
-                if (!isLightboxOpen()) return;
-                if (e.key === 'Escape') closeLightbox();
-                if (e.key === 'ArrowLeft') stepLightbox(-1);
-                if (e.key === 'ArrowRight') stepLightbox(1);
+                if (isLightboxOpen()) {
+                    if (e.key === 'Escape') closeLightbox();
+                    if (e.key === 'ArrowLeft') stepLightbox(-1);
+                    if (e.key === 'ArrowRight') stepLightbox(1);
+                } else if (e.key === 'Escape') {
+                    closeDiagModal();
+                }
             });
+        }
 
-            loadCatalog(false);
+        // =====================================================================
+        // 10. FILTROS, BUSCA & FORMULÁRIO STL
+        // =====================================================================
+        function selectCategory(cat) {
+            selectedCategory = cat;
+            renderCategories();
+            renderProducts();
+        }
+
+        function handleSearch(val) {
+            searchQuery = val || '';
+            renderProducts();
+        }
+
+        function resetFilters() {
+            selectedCategory = 'Todos';
+            searchQuery = '';
+            const input = document.getElementById('search-input');
+            if (input) input.value = '';
+            renderCategories();
+            renderProducts();
+        }
+
+        function submitStlOrder(event) {
+            event.preventDefault();
+            const link = document.getElementById('stl-link').value.trim();
+            const color = document.getElementById('stl-color').value.trim();
+            const material = document.getElementById('stl-material').value.trim();
+            const notes = document.getElementById('stl-notes').value.trim();
+
+            if (!link || !color) {
+                showToast('Preencha o link ou descrição e a cor desejada.');
+                return;
+            }
+
+            let msg = 'Olá Bitmeow! Gostaria de um orçamento para impressão 3D sob encomenda:\n\n';
+            msg += `• *Modelo / Link:* ${link}\n`;
+            msg += `• *Cor desejada:* ${color}\n`;
+            msg += `• *Material:* ${material}\n`;
+            if (notes) {
+                msg += `• *Observações:* ${notes}\n`;
+            }
+
+            showToast('Abrindo WhatsApp com seu orçamento...');
+            window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener,noreferrer');
+        }
+
+        // =====================================================================
+        // 11. MODAL DE STATUS DO CATÁLOGO & MENU MOBILE
+        // =====================================================================
+        function openDiagModal() {
+            const box = document.getElementById('diag-content');
+            if (box) {
+                const statusBadge = diagState.connected
+                    ? '<span style="color:#34D399;font-weight:700;">Conectado</span>'
+                    : '<span style="color:#F5C419;font-weight:700;">Modo Demonstrativo</span>';
+
+                box.innerHTML = `
+                    <div class="diag-row"><span style="color:var(--text-muted);">Status da Vitrine:</span>${statusBadge}</div>
+                    <div class="diag-row"><span style="color:var(--text-muted);">Última Atualização:</span><span style="color:#FFFFFF;font-weight:600;">${escapeHTML(diagState.lastSync)}</span></div>
+                    <div class="diag-row"><span style="color:var(--text-muted);">Itens Ativos:</span><span style="color:#FFFFFF;font-weight:700;">${diagState.totalRows}</span></div>
+                    <div class="diag-row"><span style="color:var(--text-muted);">Observação:</span><span style="color:var(--text-muted);text-align:right;">${escapeHTML(diagState.details)}</span></div>
+                `;
+            }
+            const modal = document.getElementById('diag-modal');
+            if (modal) {
+                modal.classList.add('open');
+                document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeDiagModal() {
+            const modal = document.getElementById('diag-modal');
+            if (modal) {
+                modal.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+        }
+
+        function previewSyncAnimation() {
+            closeDiagModal();
+            const loadingBox = document.getElementById('loading-box');
+            const grid = document.getElementById('products-grid');
+            const emptyBox = document.getElementById('empty-box');
+            const updatingBox = document.getElementById('updating-catalog-box');
+
+            if (grid) grid.innerHTML = '';
+            if (emptyBox) emptyBox.classList.add('hidden');
+            if (updatingBox) updatingBox.classList.add('hidden');
+            if (loadingBox) {
+                loadingBox.classList.remove('hidden');
+                loadingBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            }
+
+            setTimeout(() => {
+                if (loadingBox) loadingBox.classList.add('hidden');
+                renderProducts();
+            }, 2200);
+        }
+
+        function toggleMobileMenu() {
+            const drawer = document.getElementById('mobile-drawer');
+            if (drawer) drawer.classList.toggle('open');
+        }
+
+        // =====================================================================
+        // 12. INICIALIZAÇÃO & REIDRATAÇÃO ANTI-CACHE
+        // =====================================================================
+        document.addEventListener('DOMContentLoaded', () => {
+            const yearEl = document.getElementById('footer-year');
+            if (yearEl) yearEl.textContent = new Date().getFullYear();
+
+            performSelfCacheCleanup();
+            applyBrandLogo(DEFAULT_LOGO_DRIVE_URL);
+            attachLightboxGestures();
+            loadCatalog();
         });
 
         window.addEventListener('pageshow', (event) => {
             if (event.persisted) {
-                loadCatalog(false);
+                performSelfCacheCleanup();
+                forceRefreshCatalog();
             }
         });
     </script>
