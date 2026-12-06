@@ -1,1 +1,711 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Painel de Estoque | Bitmeow Impressão 3D</title>
+    <meta name="robots" content="noindex, nofollow">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <style>
+        :root {
+            --bg-main: #050507;
+            --bg-card: #0D0D14;
+            --bg-elevated: #13131F;
+            --border-color: #1E1E2E;
+            --purple: #8938F5;
+            --gold: #F5C419;
+        }
+        body {
+            background-color: var(--bg-main);
+            color: #FFFFFF;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+        .card-surface {
+            background-color: var(--bg-card);
+            border: 1px solid var(--border-color);
+        }
+        .input-dark {
+            background-color: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: #FFFFFF;
+        }
+        .input-dark:focus {
+            outline: none;
+            border-color: var(--purple);
+            box-shadow: 0 0 0 3px rgba(137, 56, 245, 0.25);
+        }
+    </style>
+</head>
+<body class="min-h-screen pb-20">
 
+    <!-- Toast -->
+    <div id="toast" class="fixed top-4 right-4 z-50 hidden max-w-sm rounded-xl border border-[#8938F5] bg-[#13131F] px-4 py-3 text-sm font-semibold text-white shadow-2xl"></div>
+
+    <!-- Header -->
+    <header class="sticky top-0 z-30 border-b border-[#1E1E2E] bg-[#050507]/95 backdrop-blur">
+        <div class="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3.5">
+            <div class="flex items-center gap-3">
+                <div class="flex h-10 w-10 items-center justify-center rounded-xl border border-[#8938F5]/60 bg-[#0D0D14] font-black text-[#F5C419]">
+                    3D
+                </div>
+                <div>
+                    <h1 class="text-base font-extrabold tracking-wide uppercase">BIT<span class="text-[#8938F5]">MEOW</span> <span class="text-xs font-bold text-[#F5C419]">ADMIN</span></h1>
+                    <p class="text-xs text-[#A1A1B5]">Gestão de Estoque & Catálogo</p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <a href="./index.html" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-[#1E1E2E] bg-[#13131F] px-3 py-2 text-xs font-bold text-white hover:border-[#8938F5]">
+                    Ver Vitrine
+                </a>
+                <button id="btn-logout" type="button" onclick="logoutAdmin()" class="hidden rounded-xl border border-red-500/40 bg-red-500/10 px-3 py-2 text-xs font-bold text-red-400 hover:bg-red-500/20">
+                    Sair
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <main class="mx-auto max-w-6xl px-4 pt-6">
+        <!-- Tela de Login -->
+        <section id="auth-screen" class="mx-auto mt-8 max-w-md rounded-2xl border border-[#8938F5]/60 bg-[#0D0D14] p-6 shadow-2xl">
+            <div class="mb-5">
+                <span class="inline-block rounded-full bg-[#8938F5]/20 px-3 py-1 text-xs font-bold text-[#C084FC]">Acesso Administrativo</span>
+                <h2 class="mt-2 text-xl font-extrabold">Entrar no Painel Bitmeow</h2>
+                <p class="mt-1 text-xs text-[#A1A1B5]">Use o e-mail e senha cadastrados no Supabase Auth.</p>
+            </div>
+
+            <div id="config-warning" class="mb-4 hidden rounded-xl border border-amber-500/40 bg-amber-500/10 p-3 text-xs text-amber-200">
+                <strong>Atenção:</strong> Preencha <code>SUPABASE_URL</code> e <code>SUPABASE_ANON_KEY</code> no início do script deste arquivo (e do <code>index.html</code>).
+            </div>
+
+            <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                <div>
+                    <label for="login-email" class="mb-1.5 block text-xs font-bold text-[#A1A1B5]">E-mail *</label>
+                    <input id="login-email" type="email" required placeholder="seuemail@dominio.com" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+
+                <div>
+                    <label for="login-password" class="mb-1.5 block text-xs font-bold text-[#A1A1B5]">Senha *</label>
+                    <input id="login-password" type="password" required placeholder="••••••••" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                </div>
+
+                <button id="btn-login-submit" type="submit" class="w-full rounded-xl bg-[#F5C419] py-3 text-sm font-extrabold text-[#050507] shadow-lg transition hover:bg-[#FFD43B]">
+                    Entrar no Painel
+                </button>
+            </form>
+        </section>
+
+        <!-- Painel Principal -->
+        <section id="dashboard-screen" class="hidden space-y-6">
+            <!-- Resumo -->
+            <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                <div class="card-surface rounded-2xl p-4">
+                    <span class="text-xs font-semibold text-[#A1A1B5]">Total de Peças</span>
+                    <div id="stat-total" class="mt-1 text-2xl font-extrabold text-white">0</div>
+                </div>
+                <div class="card-surface rounded-2xl p-4">
+                    <span class="text-xs font-semibold text-[#A1A1B5]">Em Estoque (Unid.)</span>
+                    <div id="stat-units" class="mt-1 text-2xl font-extrabold text-emerald-400">0</div>
+                </div>
+                <div class="card-surface rounded-2xl p-4">
+                    <span class="text-xs font-semibold text-[#A1A1B5]">Esgotados</span>
+                    <div id="stat-soldout" class="mt-1 text-2xl font-extrabold text-red-400">0</div>
+                </div>
+                <div class="card-surface rounded-2xl p-4">
+                    <span class="text-xs font-semibold text-[#A1A1B5]">Sob Encomenda</span>
+                    <div id="stat-custom" class="mt-1 text-2xl font-extrabold text-[#F5C419]">0</div>
+                </div>
+            </div>
+
+            <!-- Barra de Filtros e Botões -->
+            <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+                <div class="flex flex-1 flex-col gap-2 sm:flex-row">
+                    <input id="admin-search" type="text" placeholder="Buscar por nome, ID ou categoria..." oninput="renderAdminList()" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm sm:max-w-xs">
+                    <select id="admin-status-filter" onchange="renderAdminList()" class="input-dark rounded-xl px-3.5 py-2.5 text-sm">
+                        <option value="TODOS">Todos os Status</option>
+                        <option value="Disponível">Pronta Entrega (Disponível)</option>
+                        <option value="Sob Encomenda">Sob Encomenda</option>
+                        <option value="Esgotado">Esgotado</option>
+                        <option value="Oculto">Oculto</option>
+                    </select>
+                </div>
+
+                <div class="flex flex-wrap items-center gap-2">
+                    <button type="button" onclick="openLogoModal()" class="rounded-xl border border-[#1E1E2E] bg-[#13131F] px-3.5 py-2.5 text-xs font-bold text-white hover:border-[#8938F5]">
+                        Logo da Loja
+                    </button>
+                    <button type="button" onclick="loadAdminProducts()" class="rounded-xl border border-[#1E1E2E] bg-[#13131F] px-3.5 py-2.5 text-xs font-bold text-white hover:border-[#8938F5]">
+                        ↻ Atualizar
+                    </button>
+                    <button type="button" onclick="openProductModal()" class="rounded-xl bg-[#F5C419] px-4 py-2.5 text-xs font-extrabold text-[#050507] shadow-lg hover:bg-[#FFD43B]">
+                        + Nova Peça
+                    </button>
+                </div>
+            </div>
+
+            <div id="admin-loading" class="card-surface rounded-2xl p-10 text-center text-sm text-[#A1A1B5]">
+                Carregando produtos do banco de dados...
+            </div>
+
+            <div id="admin-products-list" class="grid grid-cols-1 gap-4 md:grid-cols-2"></div>
+        </section>
+    </main>
+
+    <!-- Modal de Cadastro / Edição -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm" onclick="if(event.target === this) closeProductModal();">
+        <div class="max-h-[92vh] w-full max-w-xl overflow-y-auto rounded-2xl border border-[#8938F5] bg-[#13131F] shadow-2xl">
+            <div class="flex items-center justify-between border-b border-[#1E1E2E] bg-[#050507] px-5 py-4">
+                <h3 id="modal-form-title" class="text-base font-extrabold">Cadastrar Nova Peça</h3>
+                <button type="button" onclick="closeProductModal()" class="text-2xl leading-none text-[#A1A1B5] hover:text-white">&times;</button>
+            </div>
+
+            <form onsubmit="saveProductForm(event)" class="space-y-4 p-5">
+                <input type="hidden" id="edit-id">
+
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div class="sm:col-span-2">
+                        <label class="mb-1 block text-xs font-bold text-[#A1A1B5]">Nome da Peça *</label>
+                        <input id="edit-nome" type="text" required class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-[#A1A1B5]">Estoque (Unid.)</label>
+                        <input id="edit-estoque" type="number" min="0" step="1" placeholder="Ex: 5" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-3">
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-[#A1A1B5]">Categoria</label>
+                        <input id="edit-categoria" type="text" placeholder="Religioso, Setup..." class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-[#A1A1B5]">Preço R$ (vazio = Orçamento)</label>
+                        <input id="edit-preco" type="text" placeholder="Ex: 25,00" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-[#A1A1B5]">Status</label>
+                        <select id="edit-status" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                            <option value="Disponível">Disponível</option>
+                            <option value="Sob Encomenda">Sob Encomenda</option>
+                            <option value="Esgotado">Esgotado</option>
+                            <option value="Oculto">Oculto</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-[#A1A1B5]">Rótulo da Variação</label>
+                        <input id="edit-variacao" type="text" placeholder="Ex: Cor da Faixa (ou Cor)" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+                    <div>
+                        <label class="mb-1 block text-xs font-bold text-[#A1A1B5]">Cores (mesma ordem das fotos)</label>
+                        <input id="edit-cores" type="text" placeholder="Faixa Azul, Faixa Vermelha" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm">
+                    </div>
+                </div>
+
+                <div>
+                    <label class="mb-1 block text-xs font-bold text-[#A1A1B5]">Descrição Completa</label>
+                    <textarea id="edit-descricao" rows="3" class="input-dark w-full rounded-xl px-3.5 py-2.5 text-sm"></textarea>
+                </div>
+
+                <!-- Upload Direto de Fotos -->
+                <div class="rounded-xl border border-[#1E1E2E] bg-[#050507] p-3.5">
+                    <div class="flex items-center justify-between gap-2">
+                        <label class="text-xs font-bold text-white">Fotos do Produto (Upload direto)</label>
+                        <label class="cursor-pointer rounded-lg bg-[#8938F5] px-3 py-1.5 text-xs font-bold text-white hover:bg-[#9F5BFF]">
+                            + Enviar Fotos
+                            <input id="edit-photo-files" type="file" accept="image/*" multiple class="hidden" onchange="handlePhotoUpload(this.files)">
+                        </label>
+                    </div>
+                    <p class="mt-1 text-[11px] text-[#A1A1B5]">Envie na mesma ordem das cores cadastradas acima. Clique em uma foto para remover.</p>
+                    <div id="edit-photos-preview" class="mt-3 flex flex-wrap gap-2"></div>
+                </div>
+
+                <div class="flex items-center justify-between rounded-xl border border-[#1E1E2E] bg-[#050507] px-3.5 py-2.5">
+                    <span class="text-xs font-bold text-white">Destacar na vitrine (borda luminosa)</span>
+                    <input id="edit-destaque" type="checkbox" class="h-4 w-4 accent-[#F5C419]">
+                </div>
+
+                <div class="flex items-center justify-between gap-2 pt-2">
+                    <button id="btn-delete-product" type="button" onclick="deleteCurrentProduct()" class="hidden rounded-xl border border-red-500/40 bg-red-500/10 px-4 py-2.5 text-xs font-bold text-red-400 hover:bg-red-500/20">
+                        Excluir Peça
+                    </button>
+                    <div class="ml-auto flex gap-2">
+                        <button type="button" onclick="closeProductModal()" class="rounded-xl border border-[#1E1E2E] px-4 py-2.5 text-xs font-bold text-[#A1A1B5] hover:text-white">Cancelar</button>
+                        <button id="btn-save-product" type="submit" class="rounded-xl bg-[#F5C419] px-5 py-2.5 text-xs font-extrabold text-[#050507] hover:bg-[#FFD43B]">Salvar Peça</button>
+                    </div>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Modal Logo da Loja -->
+    <div id="logo-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/80 p-4 backdrop-blur-sm" onclick="if(event.target === this) closeLogoModal();">
+        <div class="w-full max-w-md rounded-2xl border border-[#8938F5] bg-[#13131F] p-5 shadow-2xl">
+            <div class="mb-4 flex items-center justify-between">
+                <h3 class="text-base font-extrabold">Atualizar Logo da Loja</h3>
+                <button type="button" onclick="closeLogoModal()" class="text-2xl leading-none text-[#A1A1B5] hover:text-white">&times;</button>
+            </div>
+            <p class="mb-4 text-xs text-[#A1A1B5]">Envie uma nova imagem para atualizar automaticamente o cabeçalho e o banner principal do site.</p>
+            <label class="flex w-full cursor-pointer items-center justify-center rounded-xl bg-[#F5C419] py-3 text-xs font-extrabold text-[#050507] hover:bg-[#FFD43B]">
+                Escolher Imagem da Logo
+                <input type="file" accept="image/*" class="hidden" onchange="uploadNewBrandLogo(this.files[0])">
+            </label>
+        </div>
+    </div>
+
+    <script>
+        // =====================================================================
+        // CHAVES DO SEU PROJETO SUPABASE (Settings -> API Keys)
+        // =====================================================================
+        const SUPABASE_URL = 'https://nmmczpdwudzobresrros.supabase.co';
+        const SUPABASE_ANON_KEY = 'sb_publishable_IFng00jw1iaRapZZeF0Wzg_dPXAe4dQ';
+
+        const isConfigured = SUPABASE_URL.startsWith('https://') && SUPABASE_ANON_KEY.length > 20;
+        const sb = isConfigured ? window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY) : null;
+
+        let adminItems = [];
+        let currentModalImages = [];
+
+        function showToast(msg) {
+            const el = document.getElementById('toast');
+            el.textContent = msg;
+            el.classList.remove('hidden');
+            clearTimeout(el._t);
+            el._t = setTimeout(() => el.classList.add('hidden'), 3400);
+        }
+
+        function escapeHTML(str) {
+            return String(str || '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function normalizeText(str) {
+            return String(str || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase().trim();
+        }
+
+        function formatBRL(val) {
+            if (val === null || val === undefined || val === '' || Number(val) <= 0) return 'Sob Orçamento';
+            return Number(val).toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function parsePriceInput(raw) {
+            const txt = String(raw || '').trim();
+            if (!txt) return null;
+            const num = parseFloat(txt.replace(/R\$/gi, '').replace(/\./g, '').replace(',', '.').trim());
+            return Number.isFinite(num) && num > 0 ? num : null;
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            if (!sb) {
+                showToast('Configure SUPABASE_URL e SUPABASE_ANON_KEY primeiro.');
+                return;
+            }
+            const btn = document.getElementById('btn-login-submit');
+            btn.disabled = true;
+            btn.textContent = 'Entrando...';
+
+            const email = document.getElementById('login-email').value.trim();
+            const password = document.getElementById('login-password').value;
+
+            const { error } = await sb.auth.signInWithPassword({ email, password });
+            btn.disabled = false;
+            btn.textContent = 'Entrar no Painel';
+
+            if (error) {
+                showToast('E-mail ou senha inválidos.');
+                return;
+            }
+            showDashboard();
+        }
+
+        async function logoutAdmin() {
+            if (sb) await sb.auth.signOut();
+            document.getElementById('dashboard-screen').classList.add('hidden');
+            document.getElementById('btn-logout').classList.add('hidden');
+            document.getElementById('auth-screen').classList.remove('hidden');
+        }
+
+        function showDashboard() {
+            document.getElementById('auth-screen').classList.add('hidden');
+            document.getElementById('dashboard-screen').classList.remove('hidden');
+            document.getElementById('btn-logout').classList.remove('hidden');
+            loadAdminProducts();
+        }
+
+        async function loadAdminProducts() {
+            if (!sb) return;
+            const loading = document.getElementById('admin-loading');
+            const listEl = document.getElementById('admin-products-list');
+            loading.classList.remove('hidden');
+            listEl.innerHTML = '';
+
+            const { data, error } = await sb
+                .from('produtos')
+                .select('*')
+                .order('id', { ascending: true });
+
+            loading.classList.add('hidden');
+
+            if (error) {
+                showToast('Erro ao carregar produtos: ' + error.message);
+                return;
+            }
+
+            adminItems = data || [];
+            updateStats();
+            renderAdminList();
+        }
+
+        function updateStats() {
+            const total = adminItems.length;
+            const units = adminItems.reduce((acc, i) => acc + (typeof i.estoque === 'number' && i.estoque > 0 ? i.estoque : 0), 0);
+            const soldout = adminItems.filter(i => i.status === 'Esgotado' || i.estoque === 0).length;
+            const custom = adminItems.filter(i => i.status === 'Sob Encomenda').length;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-units').textContent = units;
+            document.getElementById('stat-soldout').textContent = soldout;
+            document.getElementById('stat-custom').textContent = custom;
+        }
+
+        function renderAdminList() {
+            const listEl = document.getElementById('admin-products-list');
+            const q = normalizeText(document.getElementById('admin-search').value);
+            const statusFilter = document.getElementById('admin-status-filter').value;
+
+            const filtered = adminItems.filter(item => {
+                if (statusFilter !== 'TODOS' && item.status !== statusFilter) return false;
+                if (q) {
+                    const hay = normalizeText(`${item.id} ${item.nome} ${item.categoria} ${item.cores}`);
+                    if (!hay.includes(q)) return false;
+                }
+                return true;
+            });
+
+            if (filtered.length === 0) {
+                listEl.innerHTML = `<div class="card-surface col-span-full rounded-2xl p-8 text-center text-sm text-[#A1A1B5]">Nenhuma peça encontrada. Clique em "+ Nova Peça" para cadastrar.</div>`;
+                return;
+            }
+
+            listEl.innerHTML = filtered.map(item => {
+                const imgs = Array.isArray(item.imagens) ? item.imagens : [];
+                const thumb = imgs[0] || '';
+                const stockDisplay = item.estoque === null || item.estoque === undefined ? 'Livre' : `${item.estoque} un.`;
+                const stockColor = item.estoque === 0 ? 'text-red-400' : (typeof item.estoque === 'number' && item.estoque <= 2 ? 'text-[#F5C419]' : 'text-emerald-400');
+
+                return `
+                    <div class="card-surface flex flex-col justify-between gap-4 rounded-2xl p-4">
+                        <div class="flex items-start gap-3.5">
+                            <div class="h-16 w-16 flex-shrink-0 overflow-hidden rounded-xl border border-[#1E1E2E] bg-[#050507]">
+                                ${thumb
+                                    ? `<img src="${escapeHTML(thumb)}" alt="" class="h-full w-full object-cover">`
+                                    : `<div class="flex h-full w-full items-center justify-center text-xs font-bold text-[#8938F5]">3D</div>`
+                                }
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="flex items-center gap-2">
+                                    <span class="rounded bg-[#8938F5]/20 px-2 py-0.5 font-mono text-[11px] font-bold text-[#C084FC]">#${item.id}</span>
+                                    <span class="truncate text-xs text-[#A1A1B5]">${escapeHTML(item.categoria)}</span>
+                                    ${item.destaque ? '<span class="text-xs text-[#F5C419]">★</span>' : ''}
+                                </div>
+                                <h3 class="mt-1 truncate text-base font-bold text-white">${escapeHTML(item.nome)}</h3>
+                                <div class="mt-1 flex flex-wrap items-center gap-2 text-xs">
+                                    <span class="font-bold text-[#F5C419]">${escapeHTML(formatBRL(item.preco))}</span>
+                                    <span class="text-[#6E6E85]">•</span>
+                                    <span class="font-bold ${stockColor}">Estoque: ${stockDisplay}</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2 border-t border-[#1E1E2E] pt-3">
+                            <div class="flex items-center gap-1.5">
+                                <button type="button" onclick="adjustStock(${item.id}, -1)" class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#1E1E2E] bg-[#13131F] text-base font-extrabold text-white hover:border-red-500" title="Dar baixa (-1)">-</button>
+                                <span class="min-w-[3.2rem] text-center font-mono text-sm font-extrabold text-white">${item.estoque === null || item.estoque === undefined ? '∞' : item.estoque}</span>
+                                <button type="button" onclick="adjustStock(${item.id}, 1)" class="flex h-9 w-9 items-center justify-center rounded-xl border border-[#1E1E2E] bg-[#13131F] text-base font-extrabold text-white hover:border-emerald-500" title="Adicionar (+1)">+</button>
+                            </div>
+
+                            <select onchange="quickUpdateStatus(${item.id}, this.value)" class="input-dark rounded-xl px-2.5 py-2 text-xs font-bold">
+                                <option value="Disponível" ${item.status === 'Disponível' ? 'selected' : ''}>Disponível</option>
+                                <option value="Sob Encomenda" ${item.status === 'Sob Encomenda' ? 'selected' : ''}>Sob Encomenda</option>
+                                <option value="Esgotado" ${item.status === 'Esgotado' ? 'selected' : ''}>Esgotado</option>
+                                <option value="Oculto" ${item.status === 'Oculto' ? 'selected' : ''}>Oculto</option>
+                            </select>
+
+                            <button type="button" onclick="openProductModal(${item.id})" class="rounded-xl border border-[#8938F5]/60 bg-[#8938F5]/15 px-3 py-2 text-xs font-bold text-white hover:bg-[#8938F5]/30">
+                                Editar
+                            </button>
+                        </div>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        async function adjustStock(id, delta) {
+            const item = adminItems.find(i => i.id === id);
+            if (!item) return;
+
+            const current = typeof item.estoque === 'number' ? item.estoque : 0;
+            const nextStock = Math.max(0, current + delta);
+            const nextStatus = nextStock === 0
+                ? 'Esgotado'
+                : (item.status === 'Esgotado' ? 'Disponível' : item.status);
+
+            item.estoque = nextStock;
+            item.status = nextStatus;
+            updateStats();
+            renderAdminList();
+
+            const { error } = await sb
+                .from('produtos')
+                .update({ estoque: nextStock, status: nextStatus, updated_at: new Date().toISOString() })
+                .eq('id', id);
+
+            if (error) {
+                showToast('Erro ao atualizar estoque: ' + error.message);
+                loadAdminProducts();
+            } else {
+                showToast(`Estoque de "${item.nome}": ${nextStock} un.`);
+            }
+        }
+
+        async function quickUpdateStatus(id, newStatus) {
+            const item = adminItems.find(i => i.id === id);
+            if (!item) return;
+            item.status = newStatus;
+            updateStats();
+
+            const { error } = await sb
+                .from('produtos')
+                .update({ status: newStatus, updated_at: new Date().toISOString() })
+                .eq('id', id);
+
+            if (error) {
+                showToast('Erro ao mudar status: ' + error.message);
+                loadAdminProducts();
+            } else {
+                showToast(`Status alterado para ${newStatus}.`);
+            }
+        }
+
+        function renderPhotoPreviews() {
+            const wrap = document.getElementById('edit-photos-preview');
+            if (!currentModalImages.length) {
+                wrap.innerHTML = '<span class="text-xs text-[#6E6E85]">Nenhuma foto adicionada ainda.</span>';
+                return;
+            }
+            wrap.innerHTML = currentModalImages.map((url, idx) => `
+                <div class="group relative h-16 w-16 overflow-hidden rounded-xl border border-[#1E1E2E]">
+                    <img src="${escapeHTML(url)}" class="h-full w-full object-cover">
+                    <span class="absolute bottom-0.5 left-0.5 rounded bg-black/80 px-1 font-mono text-[10px] text-[#F5C419]">${idx + 1}</span>
+                    <button type="button" onclick="removeModalPhoto(${idx})" class="absolute top-0.5 right-0.5 flex h-5 w-5 items-center justify-center rounded-full bg-red-600 text-xs font-bold text-white" title="Remover foto">&times;</button>
+                </div>
+            `).join('');
+        }
+
+        function removeModalPhoto(idx) {
+            currentModalImages.splice(idx, 1);
+            renderPhotoPreviews();
+        }
+
+        async function handlePhotoUpload(files) {
+            if (!files || !files.length || !sb) return;
+            showToast(`Enviando ${files.length} foto(s)...`);
+
+            for (const file of Array.from(files)) {
+                const ext = (file.name.split('.').pop() || 'jpg').toLowerCase();
+                const path = `pecas/${Date.now()}-${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+                const { error } = await sb.storage
+                    .from('catalogo-imagens')
+                    .upload(path, file, { cacheControl: '3600', upsert: false });
+
+                if (error) {
+                    showToast('Erro no upload: ' + error.message);
+                    continue;
+                }
+
+                const { data: pub } = sb.storage.from('catalogo-imagens').getPublicUrl(path);
+                if (pub && pub.publicUrl) {
+                    currentModalImages.push(pub.publicUrl);
+                }
+            }
+
+            renderPhotoPreviews();
+            showToast('Fotos anexadas com sucesso!');
+        }
+
+        function openProductModal(id = null) {
+            const modal = document.getElementById('product-modal');
+            const deleteBtn = document.getElementById('btn-delete-product');
+            const isEdit = id !== null && id !== undefined;
+
+            document.getElementById('modal-form-title').textContent = isEdit ? `Editar Peça #${id}` : 'Cadastrar Nova Peça';
+            deleteBtn.classList.toggle('hidden', !isEdit);
+
+            if (isEdit) {
+                const item = adminItems.find(i => i.id === id);
+                if (!item) return;
+                document.getElementById('edit-id').value = item.id;
+                document.getElementById('edit-nome').value = item.nome;
+                document.getElementById('edit-estoque').value = item.estoque === null || item.estoque === undefined ? '' : item.estoque;
+                document.getElementById('edit-categoria').value = item.categoria || 'Geral';
+                document.getElementById('edit-preco').value = item.preco ? String(item.preco).replace('.', ',') : '';
+                document.getElementById('edit-status').value = item.status || 'Disponível';
+                document.getElementById('edit-variacao').value = item.variacao || '';
+                document.getElementById('edit-cores').value = item.cores || '';
+                document.getElementById('edit-descricao').value = item.descricao || '';
+                document.getElementById('edit-destaque').checked = Boolean(item.destaque);
+                currentModalImages = Array.isArray(item.imagens) ? [...item.imagens] : [];
+            } else {
+                document.getElementById('edit-id').value = '';
+                document.getElementById('edit-nome').value = '';
+                document.getElementById('edit-estoque').value = '';
+                document.getElementById('edit-categoria').value = 'Geral';
+                document.getElementById('edit-preco').value = '';
+                document.getElementById('edit-status').value = 'Disponível';
+                document.getElementById('edit-variacao').value = '';
+                document.getElementById('edit-cores').value = 'Preto, Branco, Roxo';
+                document.getElementById('edit-descricao').value = '';
+                document.getElementById('edit-destaque').checked = false;
+                currentModalImages = [];
+            }
+
+            renderPhotoPreviews();
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        async function saveProductForm(e) {
+            e.preventDefault();
+            if (!sb) return;
+
+            const btn = document.getElementById('btn-save-product');
+            btn.disabled = true;
+            btn.textContent = 'Salvando...';
+
+            const idVal = document.getElementById('edit-id').value.trim();
+            const rawStock = document.getElementById('edit-estoque').value.trim();
+            const stockVal = rawStock === '' ? null : Math.max(0, parseInt(rawStock, 10));
+            const selectedStatus = document.getElementById('edit-status').value;
+            const finalStatus = stockVal === 0 ? 'Esgotado' : selectedStatus;
+
+            const record = {
+                nome: document.getElementById('edit-nome').value.trim(),
+                estoque: stockVal,
+                categoria: document.getElementById('edit-categoria').value.trim() || 'Geral',
+                preco: parsePriceInput(document.getElementById('edit-preco').value),
+                status: finalStatus,
+                variacao: document.getElementById('edit-variacao').value.trim() || 'Cor',
+                cores: document.getElementById('edit-cores').value.trim() || 'Padrão',
+                descricao: document.getElementById('edit-descricao').value.trim(),
+                imagens: currentModalImages,
+                destaque: document.getElementById('edit-destaque').checked,
+                updated_at: new Date().toISOString()
+            };
+
+            const query = idVal
+                ? sb.from('produtos').update(record).eq('id', Number(idVal))
+                : sb.from('produtos').insert([record]);
+
+            const { error } = await query;
+            btn.disabled = false;
+            btn.textContent = 'Salvar Peça';
+
+            if (error) {
+                showToast('Erro ao salvar: ' + error.message);
+                return;
+            }
+
+            closeProductModal();
+            showToast('Peça salva com sucesso!');
+            loadAdminProducts();
+        }
+
+        async function deleteCurrentProduct() {
+            const idVal = document.getElementById('edit-id').value.trim();
+            if (!idVal || !sb) return;
+
+            const btn = document.getElementById('btn-delete-product');
+            if (!btn.dataset.confirmed) {
+                btn.dataset.confirmed = '1';
+                btn.textContent = 'Confirmar Exclusão?';
+                setTimeout(() => {
+                    delete btn.dataset.confirmed;
+                    btn.textContent = 'Excluir Peça';
+                }, 4000);
+                return;
+            }
+
+            const { error } = await sb.from('produtos').delete().eq('id', Number(idVal));
+            delete btn.dataset.confirmed;
+            btn.textContent = 'Excluir Peça';
+
+            if (error) {
+                showToast('Erro ao excluir: ' + error.message);
+                return;
+            }
+            closeProductModal();
+            showToast('Peça excluída.');
+            loadAdminProducts();
+        }
+
+        function openLogoModal() {
+            document.getElementById('logo-modal').classList.remove('hidden');
+            document.getElementById('logo-modal').classList.add('flex');
+        }
+
+        function closeLogoModal() {
+            document.getElementById('logo-modal').classList.add('hidden');
+            document.getElementById('logo-modal').classList.remove('flex');
+        }
+
+        async function uploadNewBrandLogo(file) {
+            if (!file || !sb) return;
+            showToast('Enviando nova logo...');
+            const ext = (file.name.split('.').pop() || 'png').toLowerCase();
+            const path = `branding/logo-${Date.now()}.${ext}`;
+
+            const { error } = await sb.storage.from('catalogo-imagens').upload(path, file);
+            if (error) {
+                showToast('Erro ao enviar logo: ' + error.message);
+                return;
+            }
+
+            const { data: pub } = sb.storage.from('catalogo-imagens').getPublicUrl(path);
+            await sb.from('configuracoes').upsert({
+                chave: 'logo_url',
+                valor: pub.publicUrl,
+                updated_at: new Date().toISOString()
+            });
+
+            closeLogoModal();
+            showToast('Logo da loja atualizada!');
+        }
+
+        document.addEventListener('DOMContentLoaded', async () => {
+            if (!isConfigured) {
+                document.getElementById('config-warning').classList.remove('hidden');
+                return;
+            }
+            const { data } = await sb.auth.getSession();
+            if (data && data.session) {
+                showDashboard();
+            }
+        });
+    </script>
+</body>
+</html>
