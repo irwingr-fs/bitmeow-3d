@@ -1117,25 +1117,66 @@
             display: flex;
             flex-wrap: wrap;
             align-items: center;
-            gap: 0.55rem;
+            gap: 0.42rem;
         }
 
-        .color-dot {
-            width: 1.65rem;
-            height: 1.65rem;
+        .color-chip {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.38rem;
+            padding: 0.28rem 0.62rem 0.28rem 0.38rem;
+            border-radius: 9999px;
+            background: var(--bg-main);
+            border: 1px solid var(--border-color);
+            color: var(--text-muted);
+            font-size: 0.72rem;
+            font-weight: 600;
+            line-height: 1.2;
+            transition: all 0.16s ease;
+        }
+
+        .color-chip:hover {
+            border-color: var(--purple);
+            color: #FFFFFF;
+            transform: translateY(-1px);
+        }
+
+        .color-chip.selected {
+            background: rgba(245, 196, 25, 0.14);
+            border-color: var(--gold);
+            color: #FFFFFF;
+            font-weight: 700;
+            box-shadow: 0 0 10px var(--gold-glow);
+        }
+
+        .color-swatch {
+            width: 0.85rem;
+            height: 0.85rem;
             border-radius: 50%;
-            position: relative;
-            transition: transform 0.15s, box-shadow 0.15s;
-            border: 1px solid rgba(255, 255, 255, 0.28);
+            flex-shrink: 0;
+            border: 1px solid rgba(255, 255, 255, 0.35);
+            display: inline-block;
         }
 
-        .color-dot:hover {
-            transform: scale(1.12);
+        .custom-color-wrap {
+            margin-top: 0.55rem;
         }
 
-        .color-dot.selected {
-            transform: scale(1.15);
-            box-shadow: 0 0 0 2px var(--bg-card), 0 0 0 4px var(--gold);
+        .custom-color-input {
+            width: 100%;
+            padding: 0.45rem 0.7rem;
+            border-radius: 0.65rem;
+            background: var(--bg-main);
+            border: 1px solid var(--purple);
+            color: #FFFFFF;
+            font-size: 0.76rem;
+            outline: none;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        .custom-color-input:focus {
+            border-color: var(--gold);
+            box-shadow: 0 0 0 2px var(--gold-glow);
         }
 
         /* Rodapé do Card */
@@ -2337,11 +2378,17 @@
                             <span class="price-label">Valor</span>
                             <span id="lightbox-price-value" class="price-value">R$ 0,00</span>
                         </div>
-                        <a id="lightbox-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-card">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-                            <span id="lightbox-wa-text">Pedir no WhatsApp</span>
-                        </a>
-                        <span id="lightbox-soldout-btn" class="btn-disabled-card hidden">Esgotado</span>
+                        <div style="display:flex;align-items:center;gap:0.55rem;flex-wrap:wrap;">
+                            <button type="button" onclick="shareCurrentProductLink()" class="btn-icon-pill" title="Copiar link direto desta peça" aria-label="Copiar link direto desta peça" style="padding:0.72rem 0.85rem;">
+                                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
+                                <span>Link</span>
+                            </button>
+                            <a id="lightbox-wa-btn" href="#" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-card">
+                                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
+                                <span id="lightbox-wa-text">Pedir no WhatsApp</span>
+                            </a>
+                            <span id="lightbox-soldout-btn" class="btn-disabled-card hidden">Esgotado</span>
+                        </div>
                     </div>
                 </div>
             </div>
@@ -2424,6 +2471,7 @@
         let selectedCategory = 'Todos';
         let searchQuery = '';
         let selectedColors = {};
+        let customColorInputs = {};
         let carouselIndexes = {};
         let carouselPaused = {};
         let autoCarouselTimer = null;
@@ -2465,10 +2513,32 @@
             return normalizeText(val) === 'sim';
         }
 
+        function hasDefinedPrice(value) {
+            const num = typeof value === 'number' ? value : parsePrice(value);
+            return Number.isFinite(num) && num > 0;
+        }
+
         function formatBRL(value) {
-            const num = typeof value === 'number' ? value : parseFloat(value);
-            if (!Number.isFinite(num)) return 'Consulte';
+            if (!hasDefinedPrice(value)) return 'Sob Orçamento';
+            const num = typeof value === 'number' ? value : parsePrice(value);
             return num.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
+        }
+
+        function parsePrice(raw) {
+            if (typeof raw === 'number') return Number.isFinite(raw) ? raw : 0;
+            const text = String(raw || '').trim();
+            if (!text) return 0;
+            const norm = normalizeText(text);
+            if (norm.includes('orcamento') || norm.includes('consultar') || norm.includes('combinar')) {
+                return 0;
+            }
+            const cleaned = text
+                .replace(/R\$/gi, '')
+                .replace(/\s+/g, '')
+                .replace(/\./g, '')
+                .replace(',', '.');
+            const parsed = parseFloat(cleaned);
+            return Number.isFinite(parsed) && parsed > 0 ? parsed : 0;
         }
 
         function parsePrice(raw) {
@@ -2644,6 +2714,27 @@
             }
 
             const norm = normalizeText(clean);
+
+            // Suporte automático a variações bicolores (ex: "Preto + Dourado", "Roxo e Branco", "Preto/Amarelo")
+            const dualParts = norm.split(/\s*(?:\+|\/|\be\b)\s*/).filter(Boolean);
+            if (dualParts.length === 2) {
+                const findHex = (part) => {
+                    if (COLOR_PALETTE_MAP[part]) return COLOR_PALETTE_MAP[part];
+                    for (const [k, h] of Object.entries(COLOR_PALETTE_MAP)) {
+                        if (part.includes(k)) return h;
+                    }
+                    return null;
+                };
+                const h1 = findHex(dualParts[0]);
+                const h2 = findHex(dualParts[1]);
+                if (h1 && h2) {
+                    return {
+                        label: clean,
+                        css: `background:linear-gradient(135deg, ${h1} 50%, ${h2} 50%);`
+                    };
+                }
+            }
+
             if (COLOR_PALETTE_MAP[norm]) {
                 return {
                     label: clean,
@@ -2892,12 +2983,14 @@
 
                 products = parsedProducts;
                 selectedColors = {};
+                customColorInputs = {};
                 carouselIndexes = {};
                 carouselPaused = {};
 
                 products.forEach(p => {
                     const firstColor = parseColorOption(p.cores[0]).label;
                     selectedColors[p.internalKey] = firstColor;
+                    customColorInputs[p.internalKey] = '';
                     carouselIndexes[p.internalKey] = 0;
                     carouselPaused[p.internalKey] = false;
                 });
@@ -2918,12 +3011,14 @@
             } catch (err) {
                 products = [...DEMO_PRODUCTS];
                 selectedColors = {};
+                customColorInputs = {};
                 carouselIndexes = {};
                 carouselPaused = {};
 
                 products.forEach(p => {
                     const firstColor = parseColorOption(p.cores[0]).label;
                     selectedColors[p.internalKey] = firstColor;
+                    customColorInputs[p.internalKey] = '';
                     carouselIndexes[p.internalKey] = 0;
                     carouselPaused[p.internalKey] = false;
                 });
@@ -2941,13 +3036,14 @@
                 }
             } finally {
                 if (loadingBox) loadingBox.classList.add('hidden');
-                renderCategories();
-                renderProducts();
-                startAutoCarousel();
-            }
+            renderCategories();
+            renderProducts();
+            startAutoCarousel();
+            openProductFromUrlParam();
         }
+    }
 
-        function forceRefreshCatalog() {
+    function forceRefreshCatalog() {
             performSelfCacheCleanup();
             loadCatalog(true);
         }
@@ -2988,11 +3084,12 @@
             }
 
             uniqueCats.forEach(cat => {
+                const count = products.filter(p => p.categoria === cat).length;
                 pills.push(`
                     <button type="button"
                         class="cat-pill ${selectedCategory === cat ? 'active' : ''}"
                         onclick="selectCategory('${escapeHTML(cat)}')">
-                        ${escapeHTML(cat)}
+                        ${escapeHTML(cat)} (${count})
                     </button>
                 `);
             });
@@ -3000,16 +3097,35 @@
             bar.innerHTML = pills.join('');
         }
 
+        function buildProductDirectUrl(product) {
+            const baseUrl = window.location.origin && window.location.origin !== 'null'
+                ? `${window.location.origin}${window.location.pathname}`
+                : 'https://irwingr-fs.github.io/bitmeow-3d/';
+            const url = new URL(baseUrl);
+            if (product && product.id) {
+                url.searchParams.set('item', String(product.id));
+            }
+            return url.toString();
+        }
+
         function buildProductWhatsAppUrl(product, chosenColor) {
+            const hasPrice = hasDefinedPrice(product.preco);
             const formattedPrice = formatBRL(product.preco);
-            const isCustom = product.status === 'Sob Encomenda';
-            const verb = isCustom ? 'encomendar' : 'pedir';
+            const isCustom = product.status === 'Sob Encomenda' || !hasPrice;
+            const verb = !hasPrice ? 'solicitar um orçamento para' : (product.status === 'Sob Encomenda' ? 'encomendar' : 'pedir');
             const varTitle = (product.variacaoLabel || 'Cor').toLowerCase();
+            const isOtherColor = chosenColor === '__OUTRA__';
+            const typedCustom = (customColorInputs[product.internalKey] || '').trim();
+            const finalColorText = isOtherColor
+                ? (typedCustom || 'outra cor (a combinar)')
+                : chosenColor;
             const colorPhrase = varTitle === 'cor'
-                ? `na cor *${chosenColor}*`
-                : `com *${product.variacaoLabel}: ${chosenColor}*`;
+                ? `na cor *${finalColorText}*`
+                : `com *${product.variacaoLabel}: ${finalColorText}*`;
             const idPart = product.id ? ` (ID: *${product.id}*)` : '';
-            const msg = `Olá Bitmeow! Gostaria de ${verb} a peça *${product.nome}*${idPart} ${colorPhrase} — ${formattedPrice}.`;
+            const pricePart = hasPrice ? ` — ${formattedPrice}` : ` (*Sob Orçamento*)`;
+            const itemUrl = buildProductDirectUrl(product);
+            const msg = `Olá Bitmeow! Gostaria de ${verb} a peça *${product.nome}*${idPart} ${colorPhrase}${pricePart}.\n\n🔗 ${itemUrl}`;
             return `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(msg)}`;
         }
 
@@ -3132,29 +3248,45 @@
 
             grid.innerHTML = filtered.map(product => {
                 const isSoldOut = product.status === 'Esgotado';
-                const isCustom = product.status === 'Sob Encomenda';
+                const hasPrice = hasDefinedPrice(product.preco);
+                const isCustom = product.status === 'Sob Encomenda' || !hasPrice;
                 const isFeatured = isFeaturedFlag(product.destaque);
                 const chosenColor = selectedColors[product.internalKey] || parseColorOption(product.cores[0]).label;
+                const isOtherSelected = chosenColor === '__OUTRA__';
+                const displayColorLabel = isOtherSelected
+                    ? ((customColorInputs[product.internalKey] || '').trim() || 'Outra cor (digite abaixo)')
+                    : chosenColor;
                 const waHref = buildProductWhatsAppUrl(product, chosenColor);
 
                 const colorDotsHtml = product.cores.map(c => {
                     const parsed = parseColorOption(c);
                     const isSelected = parsed.label === chosenColor;
                     return `<button type="button"
-                        class="color-dot ${isSelected ? 'selected' : ''}"
+                        class="color-chip ${isSelected ? 'selected' : ''}"
                         data-color="${escapeHTML(parsed.label)}"
-                        style="${escapeHTML(parsed.css)}"
                         title="${escapeHTML(parsed.label)}"
                         aria-label="Selecionar ${escapeHTML(product.variacaoLabel || 'cor')} ${escapeHTML(parsed.label)}"
                         onclick="selectColor('${escapeHTML(product.internalKey)}', '${escapeHTML(parsed.label)}')">
+                        <span class="color-swatch" style="${escapeHTML(parsed.css)}"></span>
+                        <span>${escapeHTML(parsed.label)}</span>
                     </button>`;
-                }).join('');
+                }).join('') + (!isSoldOut ? `
+                    <button type="button"
+                        class="color-chip ${isOtherSelected ? 'selected' : ''}"
+                        data-color="__OUTRA__"
+                        title="Solicitar outra cor disponível no estoque"
+                        aria-label="Outra cor"
+                        onclick="selectColor('${escapeHTML(product.internalKey)}', '__OUTRA__')">
+                        <span class="color-swatch" style="background:conic-gradient(#8938F5, #F5C419, #10B981, #38BDF8, #8938F5);"></span>
+                        <span>+ Outra</span>
+                    </button>
+                ` : '');
 
                 const actionButtonHtml = isSoldOut
                     ? `<span class="btn-disabled-card">Esgotado</span>`
                     : `<a id="wa-btn-${escapeHTML(product.internalKey)}" href="${escapeHTML(waHref)}" target="_blank" rel="noopener noreferrer" class="btn-whatsapp-card">
                         <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></svg>
-                        <span>${isCustom ? 'Encomendar' : 'Pedir'}</span>
+                        <span>${!hasPrice ? 'Orçar' : (product.status === 'Sob Encomenda' ? 'Encomendar' : 'Pedir')}</span>
                     </a>`;
 
                 return `
@@ -3172,10 +3304,17 @@
                                 <div>
                                     <div class="color-selector-header">
                                         <span class="color-selector-label">${escapeHTML(product.variacaoLabel || 'Cor')}:</span>
-                                        <span class="color-selector-value" id="color-label-${escapeHTML(product.internalKey)}">${escapeHTML(chosenColor)}</span>
+                                        <span class="color-selector-value" id="color-label-${escapeHTML(product.internalKey)}">${escapeHTML(displayColorLabel)}</span>
                                     </div>
                                     <div class="color-dots-row">
                                         ${colorDotsHtml}
+                                    </div>
+                                    <div id="custom-color-box-${escapeHTML(product.internalKey)}" class="custom-color-wrap ${isOtherSelected ? '' : 'hidden'}">
+                                        <input type="text"
+                                            class="custom-color-input"
+                                            placeholder="Digite a cor desejada (ex: Verde Limão, Azul...)"
+                                            value="${escapeHTML(customColorInputs[product.internalKey] || '')}"
+                                            oninput="updateCustomColor('${escapeHTML(product.internalKey)}', this.value)">
                                     </div>
                                 </div>
                             </div>
@@ -3183,8 +3322,8 @@
 
                         <div class="card-footer">
                             <div>
-                                <span class="price-label">Valor</span>
-                                <span class="price-value">${escapeHTML(formatBRL(product.preco))}</span>
+                                <span class="price-label">${hasPrice ? 'Valor' : 'Condição'}</span>
+                                <span class="price-value" style="${hasPrice ? '' : 'font-size:1rem;color:var(--gold);'}">${escapeHTML(formatBRL(product.preco))}</span>
                             </div>
                             ${actionButtonHtml}
                         </div>
@@ -3200,13 +3339,26 @@
         // =====================================================================
         function selectColor(productKey, colorLabel, syncSlide = true) {
             selectedColors[productKey] = colorLabel;
+            const isOther = colorLabel === '__OUTRA__';
+            const displayLabel = isOther
+                ? ((customColorInputs[productKey] || '').trim() || 'Outra cor (digite abaixo)')
+                : colorLabel;
 
             const labelEl = document.getElementById(`color-label-${productKey}`);
-            if (labelEl) labelEl.textContent = colorLabel;
+            if (labelEl) labelEl.textContent = displayLabel;
+
+            const customBox = document.getElementById(`custom-color-box-${productKey}`);
+            if (customBox) {
+                customBox.classList.toggle('hidden', !isOther);
+                if (isOther) {
+                    const input = customBox.querySelector('input');
+                    if (input) setTimeout(() => input.focus(), 30);
+                }
+            }
 
             const cardEl = document.getElementById(`card-${productKey}`);
             if (cardEl) {
-                const dots = cardEl.querySelectorAll('.color-dot');
+                const dots = cardEl.querySelectorAll('.color-chip');
                 dots.forEach(dot => {
                     dot.classList.toggle('selected', dot.getAttribute('data-color') === colorLabel);
                 });
@@ -3219,7 +3371,7 @@
             }
 
             // Muda o carrossel para a foto correspondente à cor selecionada e pausa o giro automático
-            if (syncSlide && product && product.colorPhotoMap && typeof product.colorPhotoMap[colorLabel] === 'number') {
+            if (syncSlide && !isOther && product && product.colorPhotoMap && typeof product.colorPhotoMap[colorLabel] === 'number') {
                 setCarouselPause(productKey, true);
                 setCarouselSlide(productKey, product.colorPhotoMap[colorLabel], false);
                 if (isLightboxOpen() && lightboxState.productKey === productKey) {
@@ -3232,36 +3384,30 @@
             }
         }
 
-        function setCarouselSlide(productKey, newIndex, syncColor = false) {
+        function updateCustomColor(productKey, typedValue) {
+            customColorInputs[productKey] = typedValue || '';
+            const displayLabel = (typedValue || '').trim() || 'Outra cor (digite abaixo)';
+
+            const labelEl = document.getElementById(`color-label-${productKey}`);
+            if (labelEl) labelEl.textContent = displayLabel;
+
+            const cardCustomInput = document.querySelector(`#custom-color-box-${productKey} input`);
+            if (cardCustomInput && cardCustomInput.value !== typedValue) {
+                cardCustomInput.value = typedValue;
+            }
+
             const product = products.find(p => p.internalKey === productKey);
-            if (!product || !product.imagens || product.imagens.length === 0) return;
-
-            const total = product.imagens.length;
-            const normalized = ((newIndex % total) + total) % total;
-            carouselIndexes[productKey] = normalized;
-
-            const track = document.getElementById(`track-${productKey}`);
-            if (track) {
-                track.style.transform = `translateX(-${normalized * 100}%)`;
+            const waBtn = document.getElementById(`wa-btn-${productKey}`);
+            if (product && waBtn) {
+                waBtn.href = buildProductWhatsAppUrl(product, '__OUTRA__');
             }
 
-            const counter = document.getElementById(`counter-${productKey}`);
-            if (counter) {
-                counter.textContent = `${normalized + 1}/${total}`;
-            }
-
-            const dotsWrap = document.getElementById(`dots-${productKey}`);
-            if (dotsWrap) {
-                const dots = dotsWrap.querySelectorAll('.carousel-dot');
-                dots.forEach((dot, idx) => {
-                    dot.classList.toggle('active', idx === normalized);
-                });
-            }
-
-            if (syncColor && product.colorPhotoMap) {
-                const matchedEntry = Object.entries(product.colorPhotoMap).find(([, slideIdx]) => slideIdx === normalized);
-                if (matchedEntry) {
-                    selectColor(productKey, matchedEntry[0], false);
+            if (isLightboxOpen() && lightboxState.productKey === productKey) {
+                const lbLabel = document.getElementById('lightbox-color-value');
+                if (lbLabel) lbLabel.textContent = displayLabel;
+                const lbWaBtn = document.getElementById('lightbox-wa-btn');
+                if (product && lbWaBtn) {
+                    lbWaBtn.href = buildProductWhatsAppUrl(product, '__OUTRA__');
                 }
             }
         }
@@ -3269,6 +3415,40 @@
         function stepCarousel(productKey, delta) {
             const current = carouselIndexes[productKey] || 0;
             setCarouselSlide(productKey, current + delta, true);
+        }
+
+        function setCarouselSlide(productKey, targetIndex, syncColor = false) {
+            const product = products.find(p => p.internalKey === productKey);
+            if (!product || !product.imagens || product.imagens.length === 0) return;
+
+            const total = product.imagens.length;
+            const nextIndex = (((targetIndex % total) + total) % total);
+            carouselIndexes[productKey] = nextIndex;
+
+            const track = document.getElementById(`track-${productKey}`);
+            if (track) {
+                track.style.transform = `translateX(-${nextIndex * 100}%)`;
+            }
+
+            const counter = document.getElementById(`counter-${productKey}`);
+            if (counter) {
+                counter.textContent = `${nextIndex + 1}/${total}`;
+            }
+
+            const dotsWrap = document.getElementById(`dots-${productKey}`);
+            if (dotsWrap) {
+                const dots = dotsWrap.querySelectorAll('.carousel-dot');
+                dots.forEach((dot, idx) => {
+                    dot.classList.toggle('active', idx === nextIndex);
+                });
+            }
+
+            if (syncColor && product.colorPhotoMap) {
+                const matchedEntry = Object.entries(product.colorPhotoMap).find(([, slideIdx]) => slideIdx === nextIndex);
+                if (matchedEntry && selectedColors[productKey] !== matchedEntry[0]) {
+                    selectColor(productKey, matchedEntry[0], false);
+                }
+            }
         }
 
         function setCarouselPause(productKey, paused) {
@@ -3343,12 +3523,74 @@
             lightboxState.productKey = productKey;
             lightboxState.slideIndex = startIndex || 0;
 
+            updateProductUrlState(product);
             updateLightboxView();
 
             const modal = document.getElementById('lightbox-modal');
             if (modal) {
                 modal.classList.add('open');
                 document.body.style.overflow = 'hidden';
+            }
+        }
+
+        function closeLightbox() {
+            const modal = document.getElementById('lightbox-modal');
+            if (modal) {
+                modal.classList.remove('open');
+                document.body.style.overflow = '';
+            }
+            lightboxState.productKey = null;
+            updateProductUrlState(null);
+        }
+
+        function updateProductUrlState(product) {
+            try {
+                if (!window.history || !window.history.replaceState) return;
+                const url = new URL(window.location.href);
+                if (product && product.id) {
+                    url.searchParams.set('item', String(product.id));
+                } else {
+                    url.searchParams.delete('item');
+                }
+                window.history.replaceState({}, '', url.toString());
+            } catch (_) {}
+        }
+
+        function openProductFromUrlParam() {
+            try {
+                const params = new URLSearchParams(window.location.search);
+                const itemParam = (params.get('item') || '').trim();
+                if (!itemParam || !Array.isArray(products) || products.length === 0) return;
+
+                const found = products.find(p => String(p.id).trim() === itemParam || p.internalKey === itemParam);
+                if (found) {
+                    openLightbox(found.internalKey, 0);
+                }
+            } catch (_) {}
+        }
+
+        async function shareCurrentProductLink() {
+            const product = products.find(p => p.internalKey === lightboxState.productKey);
+            if (!product) return;
+            const shareUrl = buildProductDirectUrl(product);
+            const shareTitle = `${product.nome} — Bitmeow Impressão 3D`;
+
+            if (navigator.share) {
+                try {
+                    await navigator.share({
+                        title: shareTitle,
+                        text: `${product.nome} (${formatBRL(product.preco)})`,
+                        url: shareUrl
+                    });
+                    return;
+                } catch (_) {}
+            }
+
+            try {
+                await navigator.clipboard.writeText(shareUrl);
+                showToast('Link direto da peça copiado!');
+            } catch (_) {
+                showToast(shareUrl);
             }
         }
 
@@ -3404,6 +3646,10 @@
             const total = imgs.length;
             const currentIdx = total > 0 ? Math.min(lightboxState.slideIndex, total - 1) : 0;
             const chosenColor = selectedColors[product.internalKey] || parseColorOption(product.cores[0]).label;
+            const isOtherSelected = chosenColor === '__OUTRA__';
+            const displayColorLabel = isOtherSelected
+                ? ((customColorInputs[product.internalKey] || '').trim() || 'Outra cor (digite abaixo)')
+                : chosenColor;
 
             const titleEl = document.getElementById('lightbox-title');
             const subEl = document.getElementById('lightbox-subtitle');
@@ -3453,7 +3699,7 @@
             }
 
             if (colorValEl) {
-                colorValEl.textContent = chosenColor;
+                colorValEl.textContent = displayColorLabel;
             }
 
             if (colorDotsEl) {
@@ -3461,17 +3707,40 @@
                     const parsed = parseColorOption(c);
                     const isSelected = parsed.label === chosenColor;
                     return `<button type="button"
-                        class="color-dot ${isSelected ? 'selected' : ''}"
-                        style="${escapeHTML(parsed.css)}"
+                        class="color-chip ${isSelected ? 'selected' : ''}"
                         title="${escapeHTML(parsed.label)}"
                         aria-label="Selecionar ${escapeHTML(product.variacaoLabel || 'cor')} ${escapeHTML(parsed.label)}"
                         onclick="selectColor('${escapeHTML(product.internalKey)}', '${escapeHTML(parsed.label)}')">
+                        <span class="color-swatch" style="${escapeHTML(parsed.css)}"></span>
+                        <span>${escapeHTML(parsed.label)}</span>
                     </button>`;
-                }).join('');
+                }).join('') + (!isSoldOut ? `
+                    <button type="button"
+                        class="color-chip ${isOtherSelected ? 'selected' : ''}"
+                        title="Solicitar outra cor"
+                        aria-label="Outra cor"
+                        onclick="selectColor('${escapeHTML(product.internalKey)}', '__OUTRA__')">
+                        <span class="color-swatch" style="background:conic-gradient(#8938F5, #F5C419, #10B981, #38BDF8, #8938F5);"></span>
+                        <span>+ Outra</span>
+                    </button>
+                ` : '') + (isOtherSelected ? `
+                    <div class="custom-color-wrap" style="width:100%;">
+                        <input type="text"
+                            class="custom-color-input"
+                            placeholder="Digite a cor desejada..."
+                            value="${escapeHTML(customColorInputs[product.internalKey] || '')}"
+                            oninput="updateCustomColor('${escapeHTML(product.internalKey)}', this.value)">
+                    </div>
+                ` : '');
             }
 
             if (priceEl) {
+                const hasPrice = hasDefinedPrice(product.preco);
                 priceEl.textContent = formatBRL(product.preco);
+                priceEl.style.fontSize = hasPrice ? '' : '1.08rem';
+                priceEl.style.color = hasPrice ? '' : 'var(--gold)';
+                const priceLabelEl = priceEl.parentElement ? priceEl.parentElement.querySelector('.price-label') : null;
+                if (priceLabelEl) priceLabelEl.textContent = hasPrice ? 'Valor' : 'Condição';
             }
 
             if (waBtn && soldoutBtn) {
@@ -3479,11 +3748,14 @@
                     waBtn.classList.add('hidden');
                     soldoutBtn.classList.remove('hidden');
                 } else {
+                    const hasPrice = hasDefinedPrice(product.preco);
                     soldoutBtn.classList.add('hidden');
                     waBtn.classList.remove('hidden');
                     waBtn.href = buildProductWhatsAppUrl(product, chosenColor);
                     if (waText) {
-                        waText.textContent = isCustom ? 'Encomendar no WhatsApp' : 'Pedir no WhatsApp';
+                        waText.textContent = !hasPrice
+                            ? 'Solicitar Orçamento'
+                            : (isCustom ? 'Encomendar no WhatsApp' : 'Pedir no WhatsApp');
                     }
                 }
             }
